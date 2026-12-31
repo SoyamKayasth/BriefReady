@@ -1,4 +1,14 @@
-import { output, verify, reconcile, type Source, type Finding } from "shared";
+import {
+  output,
+  verify,
+  reconcile,
+  type Source,
+  type Finding,
+  type Candidate,
+  matches,
+} from "shared";
+import { reviewCoverage, separateModifiers } from "./coverage.ts";
+import { ZodError } from "zod";
 export type Input = {
   source: Source;
   current?: Pick<Finding, "key" | "category" | "status" | "value" | "intent">[];
@@ -35,6 +45,38 @@ export const fixture: Provider = async ({ source: s }) => {
     ),
   };
 };
+// A single conflicting quote can cover several sentences. Keep the exact
+// location of each statement, including when a phrase repeats elsewhere.
+function verifiedClaims(c: Candidate, source: Source) {
+  const row = verify(separateModifiers(c), source);
+  if (c.intent !== "conflicting" || !row.spans.length || !c.evidence)
+    return [row];
+  const a = row.spans[0];
+  const clauses = [...a.quote.matchAll(/\S[^.!?;]*(?:[.!?;](?=\s|$)|$)/g)];
+  if (
+    clauses.length < 2 ||
+    clauses
+      .map((m) => m[0])
+      .join("")
+      .replace(/\s/g, "") !== a.quote.replace(/\s/g, "")
+  )
+    return [row];
+  return clauses.map((m) => {
+    const quote = m[0];
+    const occurrence = matches(source, quote).findIndex(
+      (x) => x.start === a.start + m.index,
+    );
+    return verify(
+      {
+        ...c,
+        value: null,
+        status: "Unclear",
+        evidence: { sourceId: source.id, quote, occurrence },
+      },
+      source,
+    );
+  });
+}
 export async function extract(
   provider: Provider,
   data: Input,
@@ -48,10 +90,39 @@ export async function extract(
     try {
       const { findings } = output.parse(raw);
       if (data.source.kind === "request" && !findings.length) throw Error();
-      return reconcile(findings.map((c) => verify(c, data.source)));
+      const rows = findings.flatMap((c) => verifiedClaims(c, data.source));
+      if (rows.length > 80) throw Error("SCHEMA");
+      if (data.source.kind === "request") {
+        // An all-gap answer cannot account for a direct instruction.
+        if (
+          /^[^\p{L}\d]*(build|create|develop|design|show)\s+(?:a|an|the)\s/iu.test(
+            data.source.text,
+          ) &&
+          !rows.some(
+            (f) =>
+              f.status !== "Missing" &&
+              f.spans.length &&
+              ["deliverable", "feature", "goal", "other"].includes(f.category),
+          )
+        )
+          throw Error("ACTION_EVIDENCE");
+        return reconcile(reviewCoverage(rows, data.source));
+      }
+      return reconcile(rows);
     } catch (e) {
+      if (e instanceof ZodError) {
+        // Only static field paths and issue codes, never client/model content.
+        correction =
+          "SCHEMA " +
+          e.issues
+            .slice(0, 4)
+            .map((issue) => issue.path.join(".") + " " + issue.code)
+            .join(", ");
+        continue;
+      }
       correction =
-        e instanceof Error && ["QUOTE", "CONTRACT"].includes(e.message)
+        e instanceof Error &&
+        ["QUOTE", "CONTRACT", "ACTION_EVIDENCE"].includes(e.message)
           ? e.message
           : "SCHEMA";
     }

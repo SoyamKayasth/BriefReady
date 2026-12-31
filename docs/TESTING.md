@@ -6,7 +6,7 @@ Ran on 31 December 2026, using the workspace clock, Node 22.22.2, npm 10.9.7, Wi
 |---|---|
 | npm ci --no-audit --no-fund --prefer-offline | Clean install from lockfile, 338 packages |
 | npm run typecheck and npm run lint | Passed |
-| npm test | 21 Vitest / Supertest tests passed |
+| npm test | 25 Vitest / Supertest tests passed |
 | npm run test:e2e | 15 Playwright browser tests passed |
 | npm run eval | 20 of 20 synthetic cases passed |
 | npm run build | Successful Vite client and TypeScript check |
@@ -19,7 +19,23 @@ Ran on 31 December 2026, using the workspace clock, Node 22.22.2, npm 10.9.7, Wi
 
 Prepared candidates are injected into the real validation and reconciliation pipeline. The 38 active proof spans matched raw source slices in 38 checks. The labelled run produced 17 checklist entries, zero unsupported entries and zero missed checked labels. Case 16 has no valid quote denominator. Success requires two failed proof attempts and safe rejection. Questions are compared by ordered keys, without a human usefulness score. The test covers supplied candidates and cannot measure recall on unseen client text.
 
-Live Gemini results are N/A. No Gemini key was available. tests/unit/gemini.test.ts uses the real @google/genai client with intercepted synthetic HTTP responses. Checks cover structured requests, exact proof, question priority, selected reply changes, invalid output, safety blocking, rate limits, timeouts and SDK retry counts. The opt-in live test uses node tests/live.mjs against a running server. Prompt revision is master 1.0 plus server/src/gemini.ts. The default model is gemini-3.8-flash. Time saved and freelancer impact are unknown.
+## Live Gemini browser verification
+
+On 31 December 2026, node tests/live.mjs ran against the local Vite proxy and Express backend in live mode. The client messages were synthetic. Gemini generated the findings and reply proposals over the network.
+
+| Final run with gemini-3.5-flash-lite | Observed result |
+|---|---|
+| Bakery request | HTTP 200 in 2,569 ms. Five decisions, three exact spans. Three pages confirmed, login excluded, launch timing unclear, ownership and approval missing. |
+| Client reply | HTTP 200 in 3,403 ms. Two separately selectable confirmed proposals, two exact spans. |
+| Browser checks | Highlighted evidence, edited and copied questions, rejected five pages, accepted client photo ownership, verified the checklist excludes photos and login, copied checklist and brief, saved, reloaded, resumed with the checked task intact, copied all and cleared. |
+
+These elapsed times include the application round trip. They are single observations. No live accuracy benchmark or billing measurement was made.
+
+The configured gemini-3.8-flash returned 503, then exceeded the 20-second deadline on retest. The local environment now selects gemini-3.5-flash-lite. The initial Flash-Lite request failed because the schema generated too many grammar states. Removing array and integer bounds from the wire schema fixed generation. Zod still rejects excessive findings and invalid occurrences. Instructions now separate first-person commitments from builder work. A sentence boundary fix prevents a following ownership clause from flagging a page-count change. The final run passed with no flags on either proposal.
+
+## Controlled provider tests
+
+tests/unit/gemini.test.ts uses the real @google/genai client with intercepted synthetic HTTP responses. Checks cover structured requests, exact proof, question priority, selected reply changes, invalid output, safety blocking, rate limits, timeouts and SDK retry counts. The opt-in live test uses node tests/live.mjs against a running server. Prompt revision is master 1.0 plus server/src/gemini.ts. The default model is gemini-3.8-flash. Time saved and freelancer impact are unknown.
 
 ## Coverage and corrections
 

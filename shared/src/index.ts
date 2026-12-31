@@ -98,6 +98,21 @@ export function matches(s: Source, q: string): Span[] {
   }
   return result;
 }
+function contextClause(s: Source, a: Span) {
+  const before =
+    s.text
+      .slice(0, a.start)
+      .split(/[.!?;]/)
+      .pop() || "";
+  const after = /[.!?;]\s*$/.test(a.quote)
+    ? ""
+    : s.text.slice(a.end).split(/[.!?;]/)[0];
+  const context = before + a.quote + after;
+  return (
+    context.split(/,\s*(?:but|and)\s+/i).find((x) => x.includes(a.quote)) ||
+    context
+  );
+}
 export function verify(
   c: Candidate,
   s: Source,
@@ -142,16 +157,7 @@ export function verify(
       quote: a.quote,
       occurrence: matches(s, a.quote).findIndex((m) => m.start === a.start),
     };
-    const before =
-      s.text
-        .slice(0, a.start)
-        .split(/[.!?;]/)
-        .pop() || "";
-    const after = s.text.slice(a.end).split(/[.!?;]/)[0];
-    const clause =
-      (before + a.quote + after)
-        .split(/,\s*(?:but|and)\s+/i)
-        .find((x) => x.includes(a.quote)) || before + a.quote + after;
+    const clause = contextClause(s, a);
     const negative =
       /\b(no|not|never|without|don’t|won’t|isn’t|can’t|can\x27t|exclude\w*|remove\w*|omit\w*|don't|won't|skip|avoid|isn't|cannot|cancel)\b/i;
     const vague =
@@ -263,7 +269,13 @@ export function reconcile(rows: Finding[]) {
       out[out.indexOf(prev)] = f;
       continue;
     }
-    if (prev.value === f.value && prev.intent === f.intent) continue;
+    if (
+      prev.value === f.value &&
+      prev.intent === f.intent &&
+      (f.intent !== "conflicting" ||
+        prev.spans.some((a) => a.start === f.spans[0]?.start))
+    )
+      continue;
     Object.assign(prev, {
       status: "Unclear",
       intent: "conflicting",
@@ -318,7 +330,7 @@ export function fresh(text: string): Base {
 export const active = (d: Base) => d.findings.filter((x) => x.active);
 export function tasks(d: Base) {
   const seen = new Set<string>();
-  return active(d).filter((f) => {
+  const eligible = active(d).filter((f) => {
     const k = f.value?.toLowerCase().trim();
     if (
       !k ||
@@ -340,6 +352,34 @@ export function tasks(d: Base) {
     seen.add(k);
     return true;
   });
+  // A count or noun phrase already contained in a larger task on the
+  // same passage is a detail, not another unit of work.
+  return eligible.filter(
+    (f) =>
+      !eligible.some((other) => {
+        if (other === f || other.category !== f.category) return false;
+        const detail = f
+          .value!.trim()
+          .toLowerCase()
+          .replace(/[.!?]+$/, "");
+        const full = other
+          .value!.trim()
+          .toLowerCase()
+          .replace(/[.!?]+$/, "");
+        return (
+          full.length > detail.length &&
+          full.includes(detail) &&
+          other.spans.some((a) =>
+            f.spans.some(
+              (b) =>
+                a.sourceId === b.sourceId &&
+                a.start <= b.start &&
+                b.end <= a.end,
+            ),
+          )
+        );
+      }),
+  );
 }
 export function questions(d: Base) {
   const rank = (f: Finding) =>
@@ -408,15 +448,20 @@ export const line = (f: Finding) =>
   " — " +
   (f.status === "Confirmed" ? describedValue(f) : "To be confirmed");
 function describedValue(f: Finding) {
-  const names = f.value?.split(/,\s*(?:and\s+)?|\s+and\s+/i) || [];
+  const list = f.value
+    ?.trim()
+    .replace(/[.!]$/, "")
+    .replace(/\s+only$/i, "");
+  const names = list?.split(/,\s*(?:and\s+)?|\s+and\s+/i) || [];
   if (
     f.key === "site.pages" &&
     f.intent === "required" &&
     names.length > 1 &&
     names.every((x) => /^[\p{Lu}][\p{L} -]*$/u.test(x)) &&
+    new Set(names).size === names.length &&
     /\bonly\b/i.test(f.spans[0]?.quote || "")
   )
-    return names.length + " pages (" + f.value + ")";
+    return names.length + " pages (" + list + ")";
   return f.value;
 }
 export function copies(d: Base) {
@@ -485,6 +530,7 @@ export function compare(
   revision: number,
   current: Finding[],
   updates: Finding[],
+  source?: Source,
 ): Proposal[] {
   const list: Proposal[] = [];
   for (const row of updates) {
@@ -506,12 +552,17 @@ export function compare(
     )
       continue;
     const after = { ...row, accepted: false };
+    const clause =
+      source && source.id === row.spans[0].sourceId
+        ? contextClause(source, row.spans[0])
+        : row.spans[0].quote;
     if (
       current.some(
         (f) => f.key === "site.pages" || /\bpages?\b/i.test(f.value || ""),
       ) &&
-      /\b(add|include)\b/i.test(row.spans[0].quote) &&
-      !/\b(pages?|sections?)\b/i.test(row.spans[0].quote) &&
+      /\b(add|include)\b/i.test(clause) &&
+      !/\b(pages?|sections?)\b/i.test(clause) &&
+      row.intent !== "excluded" &&
       ["deliverable", "feature"].includes(row.category)
     ) {
       Object.assign(after, {
@@ -523,7 +574,7 @@ export function compare(
       });
       if (before?.status === "Confirmed" && before.key.includes("pages")) {
         after.key = "additions." + uid();
-        list.push(...compare(revision, [], [after]));
+        list.push(...compare(revision, [], [after], source));
         continue;
       }
     }
@@ -597,13 +648,51 @@ export function apply(d: Base, s: Source, items: Proposal[]): Base {
     sources.reduce((n, x) => n + x.text.length, 0) > 30000
   )
     throw Error("Reply already applied or source limit exceeded.");
+  const removed = selected
+    .filter((p) => p.operation === "exclude" && p.before?.actionable)
+    .map((p) =>
+      p
+        .before!.value?.toLowerCase()
+        .replace(
+          /^(?:(?:build|create|design|make|add|include|develop|a|an|the)\s+)+/i,
+          "",
+        )
+        .replace(/[.!?]+$/, "")
+        .trim(),
+    )
+    .filter((name): name is string => !!name && name.length >= 4);
+  function refresh(f: Finding) {
+    if (keys.has(f.key)) return { ...f, active: false };
+    if (!f.active || f.status !== "Missing" || !f.question) return f;
+    if (removed.some((name) => f.question!.toLowerCase().includes(name)))
+      return { ...f, active: false };
+    if (
+      f.category === "responsibility" &&
+      /\b(copy|text|writing)\b/i.test(f.question) &&
+      /\b(photos?|images?|pictures?)\b/i.test(f.question) &&
+      selected.some(
+        (p) =>
+          p.after.category === "responsibility" &&
+          p.after.status === "Confirmed" &&
+          p.after.intent === "required" &&
+          /\b(photos?|images?|pictures?)\b/i.test(p.after.value || ""),
+      )
+    ) {
+      return {
+        ...f,
+        label: "Written content",
+        question: "Who will provide the written content?",
+      };
+    }
+    return f;
+  }
   return {
     ...d,
     pending: waiting(d.revision + 1),
     revision: d.revision + 1,
     sources,
     findings: [
-      ...d.findings.map((f) => (keys.has(f.key) ? { ...f, active: false } : f)),
+      ...d.findings.map(refresh),
       ...selected.map((p) => ({ ...p.after, accepted: true })),
     ],
   };

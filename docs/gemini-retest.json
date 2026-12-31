@@ -1,0 +1,140 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "started": "2026-12-31T14:16:06.674Z",
+  "promptVersion": "1.0",
+  "adapterSHA256": "db340fe317673fd08728b43884ea8b42a6e8898e0df1798a868f4b5c53203955",
+  "entries": [
+    {
+      "id": 1,
+      "expected": "Website confirmed. Modern and quickly unclear. Pages/features, content owner and approval missing. Ask scope before date and style. Only build website is eligible.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 7022
+        }
+      ],
+      "initial": {
+        "decisions": [
+          {
+            "key": "site.deliverable",
+            "status": "Unclear",
+            "intent": "unknown",
+            "category": "deliverable",
+            "value": "Build a modern website",
+            "flags": [
+              "Check tentative wording or alternatives."
+            ],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 22,
+                "quote": "Build a modern website"
+              }
+            ]
+          },
+          {
+            "key": "style.design",
+            "status": "Unclear",
+            "intent": "required",
+            "category": "style",
+            "value": "modern",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 8,
+                "end": 14,
+                "quote": "modern"
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Unclear",
+            "intent": "required",
+            "category": "deadline",
+            "value": "quickly",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 23,
+                "end": 30,
+                "quote": "quickly"
+              }
+            ]
+          },
+          {
+            "key": "site.pages",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deliverable",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "content.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "approval.criteria",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "approval",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Unresolved decisions\nWebsite — To be confirmed\nModern style — To be confirmed\nQuick launch — To be confirmed\nPage scope — To be confirmed\nContent ownership — To be confirmed\nApproval criteria — To be confirmed",
+        "work": [],
+        "questions": [
+          [
+            "site.deliverable",
+            "Could you clarify Website?"
+          ],
+          [
+            "site.pages",
+            "How many pages will the website have?"
+          ],
+          [
+            "deadline.launch",
+            "What is your target launch date?"
+          ],
+          [
+            "content.owner",
+            "Will you provide the text and images, or do you need help creating them?"
+          ],
+          [
+            "approval.criteria",
+            "What are your acceptance criteria for signing off on the finished website?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "expected": "After acceptance show three pages, remove the page-list question and leave deadline open.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 700
+        }
+      ],
+      "error": {
+        "status": 503,
+        "code": "MODEL_UNAVAILABLE"
+      }
+    }
+  ]
+}

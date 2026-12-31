@@ -56,7 +56,7 @@ for (const [i, c] of cases.entries()) {
   let count = 0;
   if (c.reply) {
     const s: Source = { id: "reply", kind: "reply", text: c.reply };
-    const proposals = compare(0, active(d), await run(s));
+    const proposals = compare(0, active(d), await run(s), s);
     count = proposals.length;
     d = apply(
       d,

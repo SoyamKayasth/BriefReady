@@ -25,7 +25,8 @@ function error(res: Response, status: number, code: string, message: string) {
     code,
     message,
     requestId: res.locals.id,
-    retryable: [422, 429, 502, 504].includes(status),
+    retryable:
+      code === "MODEL_UNAVAILABLE" || [422, 429, 502, 504].includes(status),
   });
 }
 export function app(env: NodeJS.ProcessEnv = process.env, injected?: Provider) {
@@ -178,7 +179,7 @@ export function app(env: NodeJS.ProcessEnv = process.env, injected?: Provider) {
       res.json({
         revision,
         ...(source.kind === "reply"
-          ? { proposals: compare(revision, current, findings) }
+          ? { proposals: compare(revision, current, findings, source) }
           : { findings }),
         warnings,
         requestId: res.locals.id,
@@ -194,6 +195,13 @@ export function app(env: NodeJS.ProcessEnv = process.env, injected?: Provider) {
         );
       if (e instanceof Failure) return error(res, e.status, e.code, e.message);
       const upstream = e as { status?: number };
+      if (upstream?.status === 503)
+        return error(
+          res,
+          503,
+          "MODEL_UNAVAILABLE",
+          "The selected Gemini model is temporarily unavailable. Retry later or review manually.",
+        );
       if (upstream?.status === 429)
         return error(
           res,

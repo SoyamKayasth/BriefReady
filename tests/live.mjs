@@ -48,12 +48,19 @@ try {
       items.reduce((n, x) => n + x.spans.length, 0),
       "spans",
     );
+    console.log(
+      "Decision checks",
+      items.map((x) => [x.category, x.status, x.intent, x.flags]),
+    );
     return json;
   }
   await p.goto(url);
   await p.locator("#request").fill(request);
   const { findings } = await submit("Analyse request", "/api/analyze", request);
   stage = "evidence and exclusion";
+  assert(
+    findings.some((x) => x.category === "deadline" && x.status === "Unclear"),
+  );
   assert(
     findings.some((x) => x.intent === "excluded" && /login/i.test(x.value)),
   );
@@ -91,8 +98,17 @@ try {
   for (const [i, item] of proposals.entries()) {
     const quote = item.evidence.map((x) => x.quote).join(" ");
     const photo = /photos/i.test(quote) && !/five/i.test(quote);
-    if (photo) photos = true;
-    if (/five/i.test(quote)) count = true;
+    if (photo) {
+      assert.equal(item.after.category, "responsibility");
+      assert.equal(item.after.status, "Confirmed");
+      assert.equal(item.after.accepted, false);
+      photos = true;
+    }
+    if (/five/i.test(quote)) {
+      assert(!item.after.flags.includes("Check who owns this work."));
+      assert(/three|3/i.test(item.before?.value ?? ""));
+      count = true;
+    }
     await rows
       .nth(i)
       .getByRole("button", { name: photo ? "Accept" : "Reject", exact: true })
@@ -106,14 +122,16 @@ try {
   await check.first().check();
   await click("Copy checklist");
   const list = await p.evaluate(() => navigator.clipboard.readText());
-  assert(/three|3/i.test(list) && !/photos|login|five/i.test(list));
+  assert(/three|3/i.test(list) && !/photos|login|five|\b5\b/i.test(list));
   await click("Copy brief");
   const brief = await p.evaluate(() => navigator.clipboard.readText());
-  assert(/photos/i.test(brief) && !/five pages/i.test(brief));
+  assert(/photos/i.test(brief) && !/(five|5) pages/i.test(brief));
   stage = "save resume clear";
   await click("Save on this device");
   await p.reload();
   await click("Resume");
+  await click("Brief & checklist");
+  assert(await p.getByRole("checkbox").first().isChecked());
   await click("Copy all");
   const all = await p.evaluate(() => navigator.clipboard.readText());
   assert(all.includes(brief) && all.includes(list));

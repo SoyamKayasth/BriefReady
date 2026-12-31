@@ -45,3 +45,35 @@ it("rejects invalid input", () => {
   for (const findings of [[{ ...sample, extra: true }], Array(81).fill(sample)])
     expect(output.safeParse({ findings }).success).toBe(false);
 });
+it.each(["Make that five pages", "Make that five pages."])(
+  "keeps the next sentence's owner out of the quote %s",
+  (quote) => {
+    const source: Source = {
+      kind: "reply",
+      id: "s",
+      text: "Make that five pages. I will send the photos.",
+    };
+    const f = verify(
+      {
+        ...sample,
+        key: "site.pages",
+        label: "Pages",
+        category: "deliverable",
+        value: "five pages",
+        evidence: { sourceId: source.id, quote, occurrence: null },
+      },
+      source,
+    );
+    expect(f.flags).toEqual([]);
+    expect(f.status).toBe("Confirmed");
+    expect(f.accepted).toBe(false);
+  },
+);
+it("still checks conditions after a partial quote", () => {
+  const source: Source = {
+    kind: "request",
+    id: "r",
+    text: "Build login if the budget allows.",
+  };
+  expect(verify(sample, source).status).toBe("Unclear");
+});

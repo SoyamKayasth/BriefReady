@@ -94,7 +94,7 @@ export function Replies({
   }
   function manualSave(f: Finding) {
     setManual(false);
-    const next = compare(d.revision, active(d), [f]);
+    const next = compare(d.revision, active(d), [f], s);
     if (!next.length)
       return setError("No new verified change. Check the selected wording.");
     save([...items.filter((p) => p.decisionKey !== f.key), ...next]);

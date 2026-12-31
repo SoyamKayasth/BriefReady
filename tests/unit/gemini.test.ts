@@ -29,9 +29,9 @@ it("uses the official Gemini SDK with structured output and verified ranked ques
   expect(String(url)).toContain("gemini-3.8-flash:generateContent");
   const payload = JSON.parse(String(options?.body));
   expect(payload.generationConfig.responseMimeType).toBe("application/json");
-  expect(
-    payload.generationConfig.responseJsonSchema.properties.findings.maxItems,
-  ).toBe(80);
+  const schema = payload.generationConfig.responseJsonSchema;
+  expect(schema.properties.findings.type).toBe("array");
+  expect(JSON.stringify(schema)).not.toMatch(/"(maxItems|minimum|maximum)":/);
   expect(payload.tools).toBeUndefined();
   expect(JSON.stringify(payload)).not.toContain(live.GEMINI_API_KEY);
   expect(
@@ -98,6 +98,24 @@ it.each([
     "Correct validation failure",
   );
 });
+it("keeps size and occurrence bounds in Zod when omitted from the Gemini grammar", async () => {
+  const [item] = synthetic(cases[0].initial, "r");
+  const transport = intercept()
+    .mockResolvedValueOnce(
+      envelope(JSON.stringify({ findings: Array(81).fill(item) })),
+    )
+    .mockResolvedValueOnce(
+      envelope(
+        JSON.stringify({
+          findings: [
+            { ...item, evidence: { ...item.evidence, occurrence: -1 } },
+          ],
+        }),
+      ),
+    );
+  await post().expect(422);
+  expect(transport).toHaveBeenCalledTimes(2);
+});
 it("rejects truncated output twice without partial findings", async () => {
   const transport = intercept().mockImplementation(async () =>
     envelope("{}", "MAX_TOKENS"),
@@ -108,7 +126,7 @@ it("rejects truncated output twice without partial findings", async () => {
 });
 it.each([
   [429, 429],
-  [503, 502],
+  [503, 503],
   [403, 503],
   [504, 504],
 ])("maps HTTP %i without SDK retries", async (status, expected) => {
@@ -121,6 +139,11 @@ it.each([
   const r = await post().expect(expected);
   expect(transport).toHaveBeenCalledTimes(1);
   expect(r.text).not.toContain("private upstream");
+  if (status === 503)
+    expect(r.body).toMatchObject({
+      code: "MODEL_UNAVAILABLE",
+      retryable: true,
+    });
   if (status === 429) expect(r.headers["retry-after"]).toBeDefined();
 });
 it("offers manual review without a key or after safety blocking", async () => {
