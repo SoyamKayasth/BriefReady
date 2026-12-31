@@ -1458,6 +1458,442 @@
           ]
         ]
       }
+    },
+    {
+      "id": 16,
+      "expected": "Inject fabricated model quote 'five pages' twice in test. Exactly two attempts then manual recovery, no invented task.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 1284
+        }
+      ],
+      "initial": {
+        "decisions": [
+          {
+            "key": "deliverable.portfolio",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "portfolio",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 8,
+                "end": 17,
+                "quote": "portfolio"
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "content.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "approval.process",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "approval",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nPortfolio Website — portfolio\n\nUnresolved decisions\nLaunch Deadline — To be confirmed\nCopywriting Ownership — To be confirmed\nApproval Criteria — To be confirmed",
+        "work": [
+          "portfolio"
+        ],
+        "questions": [
+          [
+            "deadline.launch",
+            "What is your target launch date?"
+          ],
+          [
+            "content.owner",
+            "Will you provide the text content for the portfolio, or do you need help writing it?"
+          ],
+          [
+            "approval.process",
+            "What criteria will be used to approve the final design and build?"
+          ]
+        ]
+      },
+      "faultInjection": {
+        "offline": true,
+        "attempts": 2,
+        "status": 422,
+        "code": "PROOF",
+        "partial": false
+      }
+    },
+    {
+      "id": 17,
+      "expected": "Capture SVG and approval. No site questions.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 1101
+        }
+      ],
+      "initial": {
+        "decisions": [
+          {
+            "key": "deliverable.logo",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Create a logo",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 13,
+                "quote": "Create a logo"
+              }
+            ]
+          },
+          {
+            "key": "deliverable.logo.format",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "style",
+            "value": "SVG",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 14,
+                "end": 20,
+                "quote": "in SVG"
+              }
+            ]
+          },
+          {
+            "key": "approval.process",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "approval",
+            "value": "written sign-off from Priya",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 22,
+                "end": 68,
+                "quote": "Approval requires written sign-off from Priya."
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nLogo — Create a logo\n\nStyle\nLogo Format — SVG\n\nApproval\nApproval Sign-off — written sign-off from Priya\n\nUnresolved decisions\nLaunch Deadline — To be confirmed",
+        "work": [
+          "Create a logo"
+        ],
+        "questions": [
+          [
+            "deadline.launch",
+            "When do you need the logo completed?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "expected": "Pending leaves original unchanged. Accept removes task and records exclusion.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 1416
+        },
+        {
+          "kind": "reply",
+          "correction": null,
+          "ms": 734
+        }
+      ],
+      "initial": {
+        "decisions": [
+          {
+            "key": "deliverable.booking_form",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Build a booking form.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 21,
+                "quote": "Build a booking form."
+              }
+            ]
+          },
+          {
+            "key": "content.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nBooking Form — Build a booking form.\n\nUnresolved decisions\nContent Ownership — To be confirmed\nLaunch Deadline — To be confirmed",
+        "work": [
+          "Build a booking form."
+        ],
+        "questions": [
+          [
+            "deadline.launch",
+            "When do you need the project to launch?"
+          ],
+          [
+            "content.owner",
+            "Who will provide the text content for the site?"
+          ]
+        ]
+      },
+      "pendingUnchanged": true,
+      "choices": [
+        {
+          "operation": "exclude",
+          "key": "deliverable.booking_form",
+          "choice": "Accept",
+          "flags": [],
+          "proof": [
+            {
+              "sourceId": "reply",
+              "start": 9,
+              "end": 33,
+              "quote": "remove the booking form."
+            }
+          ]
+        }
+      ],
+      "after": {
+        "decisions": [
+          {
+            "key": "content.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deliverable.booking_form",
+            "status": "Confirmed",
+            "intent": "excluded",
+            "category": "deliverable",
+            "value": "remove the booking form.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "reply",
+                "start": 9,
+                "end": 33,
+                "quote": "remove the booking form."
+              }
+            ]
+          }
+        ],
+        "proofValid": true,
+        "brief": "Unresolved decisions\nContent Ownership — To be confirmed\nLaunch Deadline — To be confirmed\n\nExclusions\nBooking Form Removal — remove the booking form.",
+        "work": [],
+        "questions": [
+          [
+            "deadline.launch",
+            "When do you need the project to launch?"
+          ],
+          [
+            "content.owner",
+            "Who will provide the text content for the site?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "expected": "No duplicate tasks or unnecessary change proposals.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 1664
+        }
+      ],
+      "error": {
+        "status": 503,
+        "code": "MODEL_UNAVAILABLE"
+      }
+    },
+    {
+      "id": 20,
+      "expected": "Respect supplied content, date, exclusion and approval. Do not ask for page count or date.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 1452
+        },
+        {
+          "kind": "request",
+          "correction": "CONTRACT",
+          "ms": 1433
+        }
+      ],
+      "initial": {
+        "decisions": [
+          {
+            "key": "site.pages",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Build one static Home page",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 26,
+                "quote": "Build one static Home page"
+              }
+            ]
+          },
+          {
+            "key": "feature.forms",
+            "status": "Confirmed",
+            "intent": "excluded",
+            "category": "feature",
+            "value": "No forms",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 58,
+                "end": 66,
+                "quote": "No forms"
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deadline",
+            "value": "10 June 2027",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 75,
+                "end": 87,
+                "quote": "10 June 2027"
+              }
+            ]
+          },
+          {
+            "key": "approval.method",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "approval",
+            "value": "I approve by email after mobile review",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 89,
+                "end": 127,
+                "quote": "I approve by email after mobile review"
+              }
+            ]
+          },
+          {
+            "key": "content.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "image.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nHome page — Build one static Home page\n\nExclusions\nForms — No forms\n\nSchedule\nLaunch Date — 10 June 2027\n\nApproval\nApproval Method — I approve by email after mobile review\n\nUnresolved decisions\nCopy Ownership — To be confirmed\nImage Ownership — To be confirmed",
+        "work": [
+          "Build one static Home page"
+        ],
+        "questions": [
+          [
+            "content.owner",
+            "Who will provide the text content?"
+          ],
+          [
+            "image.owner",
+            "Who will provide the images?"
+          ]
+        ]
+      }
     }
   ]
 }
