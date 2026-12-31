@@ -12,7 +12,8 @@ import {
   prove,
   compare,
 } from "shared";
-import { extract, Failure, live, fixture, type Provider } from "./provider.ts";
+import { createGeminiProvider } from "./gemini.ts";
+import { extract, Failure, fixture, type Provider } from "./provider.ts";
 const body = z.strictObject({
   request,
   revision: z.number().int().nonnegative(),
@@ -24,8 +25,7 @@ function error(res: Response, status: number, code: string, message: string) {
     code,
     message,
     requestId: res.locals.id,
-    retryable:
-      code !== "INSUFFICIENT_QUOTA" && [422, 429, 502, 504].includes(status),
+    retryable: [422, 429, 502, 504].includes(status),
   });
 }
 export function app(env: NodeJS.ProcessEnv = process.env, injected?: Provider) {
@@ -41,8 +41,11 @@ export function app(env: NodeJS.ProcessEnv = process.env, injected?: Provider) {
     injected ||
     (mode === "fixture"
       ? fixture
-      : mode === "live" && env.OPENAI_API_KEY
-        ? live(env.OPENAI_API_KEY, env.AI_MODEL || "gpt-5.4-mini")
+      : mode === "live" && env.GEMINI_API_KEY?.trim()
+        ? createGeminiProvider(
+            env.GEMINI_API_KEY.trim(),
+            env.GEMINI_MODEL?.trim() || undefined,
+          )
         : null);
   api.disable("x-powered-by");
   api.use(
@@ -190,25 +193,28 @@ export function app(env: NodeJS.ProcessEnv = process.env, injected?: Provider) {
           "Analysis timed out. Retry or review manually.",
         );
       if (e instanceof Failure) return error(res, e.status, e.code, e.message);
-      const upstream = e as { status?: number; code?: string; type?: string };
-      if (upstream?.status === 429) {
-        if (
-          upstream.code === "insufficient_quota" ||
-          upstream.type === "insufficient_quota"
-        )
-          return error(
-            res,
-            429,
-            "INSUFFICIENT_QUOTA",
-            "OpenAI API quota unavailable. Check API billing and project limits or review manually.",
-          );
+      const upstream = e as { status?: number };
+      if (upstream?.status === 429)
         return error(
           res,
           429,
           "PROVIDER_LIMIT",
-          "OpenAI request limit reached. Wait before retrying or review manually.",
+          "Gemini quota or rate limit reached. Check usage limits or review manually.",
         );
-      }
+      if ([400, 401, 403, 404].includes(upstream?.status ?? 0))
+        return error(
+          res,
+          503,
+          "CONFIG",
+          "Check the Gemini key, model and access on the server or review manually.",
+        );
+      if (upstream?.status === 504)
+        return error(
+          res,
+          504,
+          "TIMEOUT",
+          "Gemini timed out. Retry or review manually.",
+        );
       return error(
         res,
         502,

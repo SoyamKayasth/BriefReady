@@ -400,9 +400,9 @@ function App() {
                 {mode.mode === "fixture"
                   ? "Synthetic demo · Known examples only."
                   : mode.available
-                    ? "Analyse sends the request to OpenAI. Manual review stays in your tab."
+                    ? "Analyse sends the request to Google Gemini. Use manual review for confidential content."
                     : mode.mode === "live"
-                      ? "Set the OpenAI key on the server or review manually."
+                      ? "Set the Gemini API key on the server or review manually."
                       : "Manual mode · AI is off. Your request stays in this tab."}
               </small>
               <div className="actions">

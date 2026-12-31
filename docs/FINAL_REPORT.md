@@ -4,7 +4,7 @@ A freelancer may hear “website” and expect a single page while a client expe
 
 BriefReady lets a freelancer or small team review an English request, link findings to exact words, correct unsupported assumptions and copy a brief, builder checklist and up to five questions. Clients can reply through their existing chat. The reviewer compares proposals one by one, so accepting photo ownership does not also change page count.
 
-The React workspace and Express API share TypeScript and Zod contracts. Deterministic rules verify spans and assemble copy. The optional OpenAI adapter returns structured candidates. Manual mode requires no credentials. Device storage is opt-in.
+The React workspace and Express API share TypeScript and Zod contracts. Deterministic rules verify spans and assemble copy. The Google Gemini Flash adapter returns structured candidates. Manual mode requires no credentials. Device storage is opt-in.
 
 Twenty labelled synthetic scenarios exercised validation, reconciliation, task filtering and priority. All twenty passed with 38 matching spans and no unsupported tasks in the labelled checklists. The intentionally fabricated case was rejected. These results describe the fixture pipeline. Live model accuracy, comparative cost, user time savings and usability impact remain unknown. See [testing](TESTING.md) and [study plan](FEEDBACK.md).
 

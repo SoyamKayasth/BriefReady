@@ -38,3 +38,42 @@ test("one request on duplicate click, retry after disconnection, quota-safe edit
   await expect(page.getByText("Copy all")).toBeEnabled();
   expect(count).toBe(2);
 });
+
+for (const available of [true, false]) {
+  test(
+    "Gemini disclosure and manual recovery with " +
+      (available ? "rate limiting" : "no key"),
+    async ({ page }) => {
+      await page.route("**/api/health", (route) =>
+        route.fulfill({ json: { mode: "live", available } }),
+      );
+      await page.route("**/api/analyze", (route) =>
+        route.fulfill({
+          status: 429,
+          json: { message: "Gemini rate limit reached." },
+        }),
+      );
+      await page.goto("/");
+      await page.locator("#request").fill("Build a booking form.");
+      const button = page.getByRole("button", { name: "Analyse request" });
+      if (available) {
+        await expect(
+          page.getByText(/sends the request to Google Gemini/),
+        ).toBeVisible();
+        await button.click();
+        await expect(page.getByRole("status")).toContainText(
+          "Gemini rate limit",
+        );
+      } else {
+        await expect(page.getByText(/Set the Gemini API key/)).toBeVisible();
+        await expect(button).toBeDisabled();
+      }
+      await page.getByRole("button", { name: "Review manually" }).click();
+      await expect(page.locator(".source")).toHaveText("Build a booking form.");
+      await page.getByText("Add client reply").click();
+      if (available)
+        await expect(page.getByRole("dialog")).toContainText("Google Gemini");
+      await expect(page.getByText("Propose manually")).toBeEnabled();
+    },
+  );
+}

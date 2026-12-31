@@ -107,7 +107,7 @@ export function Replies({
         <p>
           Remove names, passwords and sensitive details.{" "}
           {mode.available && mode.mode === "live"
-            ? "The server checks previous sources and sends the reply and current decisions to OpenAI. Manual comparison stays local."
+            ? "The server checks previous sources and sends the reply and current decisions to Google Gemini. Manual comparison stays local."
             : mode.mode === "fixture"
               ? "Synthetic demo · Known examples only."
               : "Manual comparison stays in this tab."}

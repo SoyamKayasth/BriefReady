@@ -6,14 +6,14 @@ import { once } from "node:events";
 for (const path of readdirSync("client/dist/assets")) {
   const text = readFileSync("client/dist/assets/" + path, "utf8");
   assert(
-    !/OPENAI_API_KEY|sk-[A-Za-z0-9_-]{25,}|BRIEFREADY_SECRET_SENTINEL|analysis_policy/.test(
+    !/GEMINI_API_KEY|AIza[A-Za-z0-9_-]{35}|@google\/genai|BRIEFREADY_SECRET_SENTINEL|analysis_policy/.test(
       text,
     ),
   );
 }
 const server = fork("server/src/start.ts", ["--production"], {
   execArgv: ["--import", "tsx"],
-  env: { ...process.env, PORT: "5342", AI_MODE: "fixture", OPENAI_API_KEY: "" },
+  env: { ...process.env, PORT: "5342", AI_MODE: "fixture", GEMINI_API_KEY: "" },
   silent: true,
 });
 const logs: string[] = [];

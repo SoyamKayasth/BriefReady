@@ -30,15 +30,9 @@ it("handles timeout and quota without retry", async () => {
   const busy = vi.fn().mockRejectedValue({ status: 429 });
   await post(app({}, busy)).expect(429);
   expect(busy).toHaveBeenCalledTimes(1);
-  const exhausted = vi
-    .fn()
-    .mockRejectedValue({ status: 429, code: "insufficient_quota" });
-  const response = await post(app({}, exhausted)).expect(429);
-  expect(response.body).toMatchObject({
-    code: "INSUFFICIENT_QUOTA",
-    retryable: false,
-  });
-  expect(exhausted).toHaveBeenCalledTimes(1);
+  const denied = vi.fn().mockRejectedValue({ status: 403 });
+  await post(app({}, denied)).expect(503);
+  expect(denied).toHaveBeenCalledTimes(1);
 });
 it("enforces body, mode and rate limits", async () => {
   const api = app({ AI_MODE: "live", RATE_LIMIT_PER_MINUTE: "1" });
@@ -52,46 +46,6 @@ it("enforces body, mode and rate limits", async () => {
   await http(app()).post("/api/analyze").type("json").send("{").expect(400);
 });
 
-it("executes the SDK request and parser with a synthetic transport", async () => {
-  const transport = vi.fn(
-    async () =>
-      new Response(
-        JSON.stringify({
-          id: "res_test",
-          object: "response",
-          status: "completed",
-          output: [
-            {
-              type: "message",
-              role: "assistant",
-              content: [
-                {
-                  type: "output_text",
-                  text: JSON.stringify(valid),
-                  annotations: [],
-                },
-              ],
-            },
-          ],
-        }),
-        { headers: { "Content-Type": "application/json" } },
-      ),
-  );
-  vi.stubGlobal("fetch", transport);
-  try {
-    const api = app({ AI_MODE: "live", OPENAI_API_KEY: "synthetic-test-only" });
-    await post(api).expect(200);
-    expect(transport).toHaveBeenCalledTimes(1);
-    const args = transport.mock.calls[0] as unknown as [string, RequestInit];
-    const payload = JSON.parse(String(args[1].body));
-    expect(payload.store).toBe(false);
-    expect(payload.text.format.strict).toBe(true);
-    expect(JSON.stringify(payload.text.format.schema)).not.toContain('"allOf"');
-    expect(payload.tools).toBeUndefined();
-  } finally {
-    vi.unstubAllGlobals();
-  }
-});
 it("rejects cross-origin access and oversized bytes safely", async () => {
   const api = app({});
   await http(api)

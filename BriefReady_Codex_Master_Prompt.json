@@ -59,13 +59,13 @@
     },
     "flow": "Browser reducer -> validated Express POST -> one configured model provider -> strict schema -> exact source matching -> contextual checks -> reconcile candidates -> browser review -> deterministic derived outputs. Use the same pure rules in manual mode and after restoring drafts. Never use a second model to write the final brief.",
     "deployment": "Prefer one Node HTTPS origin serving the production Vite build and /api routes. During development proxy /api to Express. For separate hosts use an explicit allowed origin and public API base URL. Exclude /api from SPA fallback. Bind to host PORT. Supply build, start, health check, rollback and smoke-test instructions.",
-    "provider": "Implement one real server-side adapter, suggested OpenAI via its official JS SDK with schema-constrained structured output. Verify the selected model and API against supported documentation at implementation time. Keep model ID configurable. Compare available candidates on identical synthetic cases for meaning, schema success, latency, cost and data handling before recommending one. Document missing comparisons honestly. Disable implicit SDK retries to enforce the attempt budget.",
+    "provider": "Use Google Gemini as the primary and only live AI provider through a reusable backend service using the official @google/genai JavaScript SDK. Default to gemini-3.8-flash and request schema-constrained JSON. Use Gemini to extract atomic requirements, generate follow-up candidates with estimate impact and analyse client replies. Validate every response using Zod and the shared evidence checks before deterministic question ranking, reconciliation or display. Preserve manual review on configuration, API, timeout, rate limit and validation failures. Verify the selected model and API against supported documentation at implementation time. Keep model ID configurable. Compare available candidates on identical synthetic cases for meaning, schema success, latency, cost and data handling before recommending one. Document missing comparisons honestly. Disable implicit SDK retries to enforce the attempt budget.",
     "config": [
       "PORT",
       "CLIENT_ORIGIN",
       "AI_MODE=manual|live|fixture",
-      "OPENAI_API_KEY (server only)",
-      "AI_MODEL",
+      "GEMINI_API_KEY (server only)",
+      "GEMINI_MODEL (server only, default gemini-3.8-flash)",
       "AI_TIMEOUT_MS=20000",
       "RATE_LIMIT_PER_MINUTE=10",
       "VITE_API_BASE_URL (optional public origin)"

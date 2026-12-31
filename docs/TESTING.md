@@ -4,14 +4,14 @@ Ran on 31 December 2026, using the workspace clock, Node 22.22.2, npm 10.9.7, Wi
 
 | Command | Observed outcome |
 |---|---|
-| npm ci --no-audit --no-fund --prefer-offline | Clean install from lockfile, 302 packages |
+| npm ci --no-audit --no-fund --prefer-offline | Clean install from lockfile, 338 packages |
 | npm run typecheck and npm run lint | Passed |
-| npm test | 11 Vitest / Supertest tests passed |
-| npm run test:e2e | 13 Playwright browser tests passed |
+| npm test | 21 Vitest / Supertest tests passed |
+| npm run test:e2e | 15 Playwright browser tests passed |
 | npm run eval | 20 of 20 synthetic cases passed |
 | npm run build | Successful Vite client and TypeScript check |
 | npm run smoke | Local production startup, health, disabled fixture, safe logs and errors, unknown route, bundle inspection and escaped markup passed |
-| npm run dev with AI_MODE=fixture | Standalone Chrome through Vite and Express produced seven findings on Load example |
+| Earlier standalone check with AI_MODE=fixture | Standalone Chrome through Vite and Express produced seven findings on Load example |
 
 ## Evaluation
 
@@ -19,7 +19,7 @@ Ran on 31 December 2026, using the workspace clock, Node 22.22.2, npm 10.9.7, Wi
 
 Prepared candidates are injected into the real validation and reconciliation pipeline. The 38 active proof spans matched raw source slices in 38 checks. The labelled run produced 17 checklist entries, zero unsupported entries and zero missed checked labels. Case 16 has no valid quote denominator. Success requires two failed proof attempts and safe rejection. Questions are compared by ordered keys, without a human usefulness score. The test covers supplied candidates and cannot measure recall on unseen client text.
 
-Live model results are N/A. Live generation attempted after configuration. OpenAI returned HTTP 429 insufficient_quota. No successful generation, comparative latency or cost measurement. The SDK path also ran with intercepted synthetic transport. Prompt revision is master 1.0 plus server/src/provider.ts. Model setting defaults to gpt-5.4-mini. Evaluate separately with authorization. Time saved and freelancer impact are unknown.
+Live Gemini results are N/A. No Gemini key was available. tests/unit/gemini.test.ts uses the real @google/genai client with intercepted synthetic HTTP responses. Checks cover structured requests, exact proof, question priority, selected reply changes, invalid output, safety blocking, rate limits, timeouts and SDK retry counts. The opt-in live test uses node tests/live.mjs against a running server. Prompt revision is master 1.0 plus server/src/gemini.ts. The default model is gemini-3.8-flash. Time saved and freelancer impact are unknown.
 
 ## Coverage and corrections
 
