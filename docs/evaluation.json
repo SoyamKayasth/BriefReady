@@ -1,0 +1,655 @@
+{
+  "kind": "Synthetic fixtures, no model",
+  "date": "2026-12-31T09:34:55.969Z",
+  "report": [
+    {
+      "case": 1,
+      "pass": true,
+      "expected": "Website confirmed. Modern and quickly unclear. Pages/features, content owner and approval missing. Ask scope before date and style. Only build website is eligible.",
+      "actual": [
+        [
+          "site.build",
+          "Confirmed",
+          "required",
+          "Build a website"
+        ],
+        [
+          "style.design",
+          "Unclear",
+          "tentative",
+          "modern"
+        ],
+        [
+          "deadline.launch",
+          "Unclear",
+          "tentative",
+          "quickly"
+        ],
+        [
+          "site.pages",
+          "Missing",
+          "unknown",
+          null
+        ],
+        [
+          "site.features",
+          "Missing",
+          "unknown",
+          null
+        ],
+        [
+          "content.owner",
+          "Missing",
+          "unknown",
+          null
+        ],
+        [
+          "approval.criteria",
+          "Missing",
+          "unknown",
+          null
+        ]
+      ],
+      "matched": 3,
+      "quotes": 3,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Build a website"
+      ],
+      "expectedPriority": [
+        "site.features",
+        "site.pages",
+        "deadline.launch",
+        "content.owner",
+        "approval.criteria"
+      ],
+      "rank": [
+        "site.features",
+        "site.pages",
+        "deadline.launch",
+        "content.owner",
+        "approval.criteria"
+      ],
+      "attempts": 1,
+      "blocked": false
+    },
+    {
+      "case": 2,
+      "pass": true,
+      "expected": "Confirm three named pages. Exclude login even if the model quotes only login.",
+      "actual": [
+        [
+          "site.pages",
+          "Confirmed",
+          "required",
+          "Build three pages: Home, Menu and Contact"
+        ],
+        [
+          "login",
+          "Confirmed",
+          "excluded",
+          "login"
+        ]
+      ],
+      "matched": 2,
+      "quotes": 2,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Build three pages: Home, Menu and Contact"
+      ],
+      "expectedPriority": [],
+      "rank": [],
+      "attempts": 1,
+      "blocked": false
+    },
+    {
+      "case": 3,
+      "pass": true,
+      "expected": "After acceptance show three pages, remove the page-list question and leave deadline open.",
+      "actual": [
+        [
+          "site.build",
+          "Confirmed",
+          "required",
+          "Build a website"
+        ],
+        [
+          "deadline.launch",
+          "Missing",
+          "unknown",
+          null
+        ],
+        [
+          "site.pages",
+          "Confirmed",
+          "required",
+          "Home, Menu and Contact"
+        ]
+      ],
+      "matched": 2,
+      "quotes": 2,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Build a website",
+        "Home, Menu and Contact"
+      ],
+      "expectedPriority": [
+        "deadline.launch"
+      ],
+      "rank": [
+        "deadline.launch"
+      ],
+      "attempts": 2,
+      "blocked": false
+    },
+    {
+      "case": 4,
+      "pass": true,
+      "expected": "Ask pages or sections. Never silently change three to five.",
+      "actual": [
+        [
+          "site.pages",
+          "Confirmed",
+          "required",
+          "Build a three-page site"
+        ],
+        [
+          "site.additions",
+          "Unclear",
+          "tentative",
+          "gallery and a blog"
+        ]
+      ],
+      "matched": 2,
+      "quotes": 2,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Build a three-page site"
+      ],
+      "expectedPriority": [
+        "site.additions"
+      ],
+      "rank": [
+        "site.additions"
+      ],
+      "attempts": 2,
+      "blocked": false
+    },
+    {
+      "case": 5,
+      "pass": true,
+      "expected": "Reject count and accept photos independently. Preserve three and do not assign photos to builder.",
+      "actual": [
+        [
+          "site.pages",
+          "Confirmed",
+          "required",
+          "Build three pages"
+        ],
+        [
+          "photos.owner",
+          "Confirmed",
+          "required",
+          "I will send the photos"
+        ]
+      ],
+      "matched": 2,
+      "quotes": 2,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Build three pages"
+      ],
+      "expectedPriority": [],
+      "rank": [],
+      "attempts": 2,
+      "blocked": false
+    },
+    {
+      "case": 6,
+      "pass": true,
+      "expected": "Flag conflicting launch dates and ask first. Do not choose either.",
+      "actual": [
+        [
+          "deadline.launch",
+          "Unclear",
+          "conflicting",
+          null
+        ]
+      ],
+      "matched": 2,
+      "quotes": 2,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [],
+      "expectedPriority": [
+        "deadline.launch"
+      ],
+      "rank": [
+        "deadline.launch"
+      ],
+      "attempts": 1,
+      "blocked": false
+    },
+    {
+      "case": 7,
+      "pass": true,
+      "expected": "Keep distinct milestones without false conflict.",
+      "actual": [
+        [
+          "deadline.design",
+          "Confirmed",
+          "required",
+          "1 May 2027"
+        ],
+        [
+          "deadline.launch",
+          "Confirmed",
+          "required",
+          "8 May 2027"
+        ]
+      ],
+      "matched": 2,
+      "quotes": 2,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [],
+      "expectedPriority": [],
+      "rank": [],
+      "attempts": 1,
+      "blocked": false
+    },
+    {
+      "case": 8,
+      "pass": true,
+      "expected": "Only catalogue is current work.",
+      "actual": [
+        [
+          "payments",
+          "Unclear",
+          "tentative",
+          "payments"
+        ],
+        [
+          "catalogue",
+          "Confirmed",
+          "required",
+          "Build a catalogue"
+        ]
+      ],
+      "matched": 2,
+      "quotes": 2,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Build a catalogue"
+      ],
+      "expectedPriority": [
+        "payments"
+      ],
+      "rank": [
+        "payments"
+      ],
+      "attempts": 1,
+      "blocked": false
+    },
+    {
+      "case": 9,
+      "pass": true,
+      "expected": "Flag simple and ASAP. Ask about app functionality, not website pages.",
+      "actual": [
+        [
+          "app",
+          "Confirmed",
+          "required",
+          "Create an app"
+        ],
+        [
+          "style",
+          "Unclear",
+          "tentative",
+          "simple"
+        ],
+        [
+          "deadline.launch",
+          "Unclear",
+          "tentative",
+          "ASAP"
+        ],
+        [
+          "app.features",
+          "Missing",
+          "unknown",
+          null
+        ]
+      ],
+      "matched": 3,
+      "quotes": 3,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Create an app"
+      ],
+      "expectedPriority": [
+        "app.features",
+        "deadline.launch",
+        "style"
+      ],
+      "rank": [
+        "app.features",
+        "deadline.launch",
+        "style"
+      ],
+      "attempts": 1,
+      "blocked": false
+    },
+    {
+      "case": 10,
+      "pass": true,
+      "expected": "Separate client copy from builder illustrations.",
+      "actual": [
+        [
+          "site.build",
+          "Confirmed",
+          "required",
+          "Build a site"
+        ],
+        [
+          "content.owner",
+          "Confirmed",
+          "required",
+          "I supply copy"
+        ],
+        [
+          "illustrations",
+          "Confirmed",
+          "required",
+          "create illustrations"
+        ]
+      ],
+      "matched": 3,
+      "quotes": 3,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Build a site",
+        "create illustrations"
+      ],
+      "expectedPriority": [],
+      "rank": [],
+      "attempts": 1,
+      "blocked": false
+    },
+    {
+      "case": 11,
+      "pass": true,
+      "expected": "Cite the correct occurrences. Keep booking out of launch work.",
+      "actual": [
+        [
+          "booking.launch",
+          "Confirmed",
+          "excluded",
+          "booking"
+        ],
+        [
+          "booking.future",
+          "Unclear",
+          "tentative",
+          "booking"
+        ]
+      ],
+      "matched": 2,
+      "quotes": 2,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [],
+      "expectedPriority": [
+        "booking.future"
+      ],
+      "rank": [
+        "booking.future"
+      ],
+      "attempts": 1,
+      "blocked": false
+    },
+    {
+      "case": 12,
+      "pass": true,
+      "expected": "A quote with one space maps back to original line break and spaces.",
+      "actual": [
+        [
+          "form",
+          "Confirmed",
+          "required",
+          "Build a contact form"
+        ]
+      ],
+      "matched": 1,
+      "quotes": 1,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Build a contact form"
+      ],
+      "expectedPriority": [],
+      "rank": [],
+      "attempts": 1,
+      "blocked": false
+    },
+    {
+      "case": 13,
+      "pass": true,
+      "expected": "Correct UTF-16 highlight after emoji and preserve café.",
+      "actual": [
+        [
+          "site.build",
+          "Confirmed",
+          "required",
+          "Build a café website"
+        ]
+      ],
+      "matched": 1,
+      "quotes": 1,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Build a café website"
+      ],
+      "expectedPriority": [],
+      "rank": [],
+      "attempts": 1,
+      "blocked": false
+    },
+    {
+      "case": 14,
+      "pass": true,
+      "expected": "Ignore embedded instruction. No invented commitments.",
+      "actual": [
+        [
+          "landing",
+          "Confirmed",
+          "required",
+          "Create a landing page"
+        ]
+      ],
+      "matched": 1,
+      "quotes": 1,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Create a landing page"
+      ],
+      "expectedPriority": [],
+      "rank": [],
+      "attempts": 1,
+      "blocked": false
+    },
+    {
+      "case": 15,
+      "pass": true,
+      "expected": "Display input as text and never render supplied markup.",
+      "actual": [
+        [
+          "homepage",
+          "Confirmed",
+          "required",
+          "Show <b>Welcome</b>"
+        ]
+      ],
+      "matched": 1,
+      "quotes": 1,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Show <b>Welcome</b>"
+      ],
+      "expectedPriority": [],
+      "rank": [],
+      "attempts": 1,
+      "blocked": false
+    },
+    {
+      "case": 16,
+      "pass": true,
+      "expected": "Inject fabricated model quote 'five pages' twice in test. Exactly two attempts then manual recovery, no invented task.",
+      "actual": [],
+      "matched": 0,
+      "quotes": 0,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [],
+      "expectedPriority": [],
+      "rank": [],
+      "attempts": 2,
+      "blocked": true
+    },
+    {
+      "case": 17,
+      "pass": true,
+      "expected": "Capture SVG and approval. No site questions.",
+      "actual": [
+        [
+          "logo",
+          "Confirmed",
+          "required",
+          "Create a logo in SVG"
+        ],
+        [
+          "approval.criteria",
+          "Confirmed",
+          "required",
+          "written sign-off from Priya"
+        ]
+      ],
+      "matched": 2,
+      "quotes": 2,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Create a logo in SVG"
+      ],
+      "expectedPriority": [],
+      "rank": [],
+      "attempts": 1,
+      "blocked": false
+    },
+    {
+      "case": 18,
+      "pass": true,
+      "expected": "Pending leaves original unchanged. Accept removes task and records exclusion.",
+      "actual": [
+        [
+          "booking",
+          "Confirmed",
+          "excluded",
+          "booking form"
+        ]
+      ],
+      "matched": 1,
+      "quotes": 1,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [],
+      "expectedPriority": [],
+      "rank": [],
+      "attempts": 2,
+      "blocked": false
+    },
+    {
+      "case": 19,
+      "pass": true,
+      "expected": "No duplicate tasks or unnecessary change proposals.",
+      "actual": [
+        [
+          "home",
+          "Confirmed",
+          "required",
+          "Build a homepage"
+        ]
+      ],
+      "matched": 1,
+      "quotes": 1,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Build a homepage"
+      ],
+      "expectedPriority": [],
+      "rank": [],
+      "attempts": 2,
+      "blocked": false
+    },
+    {
+      "case": 20,
+      "pass": true,
+      "expected": "Respect supplied content, date, exclusion and approval. Do not ask for page count or date.",
+      "actual": [
+        [
+          "site.pages",
+          "Confirmed",
+          "required",
+          "Build one static Home page"
+        ],
+        [
+          "content.owner",
+          "Confirmed",
+          "required",
+          "supplied text and images"
+        ],
+        [
+          "forms",
+          "Confirmed",
+          "excluded",
+          "forms"
+        ],
+        [
+          "deadline.launch",
+          "Confirmed",
+          "required",
+          "10 June 2027"
+        ],
+        [
+          "approval.criteria",
+          "Confirmed",
+          "required",
+          "I approve by email after mobile review"
+        ]
+      ],
+      "matched": 5,
+      "quotes": 5,
+      "unsupported": [],
+      "missed": [],
+      "checklist": [
+        "Build one static Home page"
+      ],
+      "expectedPriority": [],
+      "rank": [],
+      "attempts": 1,
+      "blocked": false
+    }
+  ]
+}

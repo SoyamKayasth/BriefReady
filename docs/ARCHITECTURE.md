@@ -1,0 +1,40 @@
+# Architecture and decisions
+
+The React client holds a versioned draft. Its reducer replaces immutable snapshots, and tab-local undo holds prior states. Derived selectors recompute brief sections, eligible tasks and ranked questions. Copies never require another model. HTML is rendered as escaped React text. Express validates bounded JSON and serves the built client. Development uses the Vite proxy. No database, sending service or background agent is present.
+
+| Commitment | Implementation | Check |
+|---|---|---|
+| Paste, edit, copy | client/src/main.tsx and Editor.tsx | tests/browser/review.spec.ts |
+| Proof check | shared/src/index.ts matches, verify, prove and reconcile | tests/unit/contracts.test.ts and tests/eval.ts |
+| AI intent and evidence | server/src/provider.ts and master JSON analysis_policy | tests/unit/http.test.ts |
+| Priority questions and filtered work | shared selectors | tests/unit/replies.test.ts |
+| Selective replies | client/src/Replies.tsx, compare and apply | HTTP and Chrome reply tests |
+| Explicit save and clear | client/src/storage.ts and main.tsx | Chrome storage tests |
+
+## API
+
+GET /api/health returns mode and available. POST /api/analyze accepts
+
+```json
+{"revision":0,"request":{"id":"r","text":"Build a website."}}
+```
+
+POST /api/replies/analyze accepts
+
+```json
+{"revision":1,"sources":[{"kind":"request","id":"r","text":"Build a website."}],"currentDecisions":[],"reply":{"id":"s","text":"Home, Menu and Contact only."}}
+```
+
+Pass active findings as currentDecisions when present. Successful responses include revision, requestId, warnings and either findings or proposals. Errors contain a safe message, code, requestId and retryable. Invalid data returns 400, size 413, failed proof 422, rate 429 with Retry-After, upstream 502, unavailable 503 and timeout 504. Server body limit is 256 KiB. UTF-16 limits are 10,000 per request, 5,000 per reply and 30,000 total. Model output is capped at 80 candidates and 12,000 output tokens.
+
+## Trust and reconciliation
+
+The server uses the official OpenAI SDK with Responses structured output and a Zod-derived strict JSON schema. The system instruction comes from the supplied master prompt plus decision-key and status constraints. The model receives untrusted text, no tools and no authority to assign offsets, identifiers, priorities or acceptance. One correction is allowed for invalid output. The SDK retry count is zero. Timeouts, cancellation and quota failures bypass correction.
+
+Exact substring search takes precedence. If that fails, runs of whitespace collapse to one space with an index map to raw UTF-16 boundaries. Repeated quotes need a valid occurrence or manual selection. The UI highlights the original slice, retaining surrounding text. Negation, actor, number, vague language and conditional checks can downgrade a claim. Conflicts on one decision key retain spans. A different milestone needs a different key. A matching phrase alone cannot establish scope.
+
+Only supported active required builder features and deliverables enter the checklist. Notes remain separate. Unresolved items are ranked by conflict, scope and blockers, timing, ownership, approval and style, then source and key. Reply comparison validates prior spans and forwards only current key, category, status, intent and value with the new reply. Choices are applied locally against the revision. Accepted replacements supersede old findings. Rejecting a decision leaves its original in force. Source text is immutable, including rejected clauses within a partially accepted reply. Inspect accepted findings to determine which parts count.
+
+GPT-5.4 mini is a configurable starting point for structured output. No empirical recommendation is available. Before choosing a deployment model, compare at least two supported IDs against the same 20 redacted inputs, recording semantic omissions, schema and quote failures, tokens, latency, actual cost and applicable data controls. The configured key passed model lookup. Live generation was blocked by insufficient API quota.
+
+

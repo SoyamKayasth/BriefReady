@@ -1,0 +1,1 @@
+{"name":"server","private":true,"type":"module","scripts":{"dev":"node --env-file-if-exists=../.env --import tsx --watch src/start.ts"},"dependencies":{"express":"^5","helmet":"^8","express-rate-limit":"^8","openai":"^6","shared":"*","zod":"^4"},"devDependencies":{"@types/express":"^5"}}

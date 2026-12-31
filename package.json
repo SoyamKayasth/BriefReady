@@ -1,0 +1,36 @@
+{
+  "name": "briefready",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run typecheck && npm run build -w client",
+    "start": "node --env-file-if-exists=.env --import tsx server/src/start.ts --production",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run tests/unit",
+    "test:e2e": "playwright test",
+    "eval": "tsx tests/eval.ts",
+    "smoke": "tsx tests/smoke.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@axe-core/playwright": "^4.10.0",
+    "concurrently": "^9",
+    "tsx": "^4",
+    "typescript": "^5.9",
+    "eslint": "^9",
+    "typescript-eslint": "^8",
+    "vitest": "^4",
+    "supertest": "^7",
+    "@types/supertest": "^6",
+    "@types/node": "^22",
+    "prettier": "^3"
+  }
+}
+
