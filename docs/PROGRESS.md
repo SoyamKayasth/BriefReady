@@ -94,3 +94,7 @@ The audit found overlapping status counts, a long review screen, a single templa
 4. Reused the verified editor inside expandable brief sections. Added section copy, grouped checklists, completion feedback, redo, question filters and a reply path for answers.
 5. Added before and after comparisons, a summary before applying choices and accessible loading and feedback states. Kept private notes, exclusions and checked work separate.
 6. Verified desktop and mobile interactions, fixed long evidence wrapping and reviewed local Chrome previews. See [testing](TESTING.md).
+
+## Redesigned workflow with live Gemini
+
+On 1 January 2027 the final Chrome run passed both Gemini calls and all five source-span checks. Verified dark mode, status counts, mobile evidence, risk guidance, question edits, selective acceptance, undo and redo, inline editing, checklist, local save and resume, preview, PDF and Word content and clearing. Improved the multilingual exclusion prompt and bounded correction after a Marathi exclusion was left unresolved. Hindi, Marathi, Hinglish and the mixed-language payment reply passed after separate availability retries. The [testing report](TESTING.md) includes exact observations and earlier failures.

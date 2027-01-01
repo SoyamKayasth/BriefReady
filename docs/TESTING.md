@@ -1,4 +1,54 @@
-# Interface redesign verification
+# Live verification of the redesigned workspace
+
+1 January 2027 · Chrome on Windows · Google Gemini via @google/genai · gemini-3.5-flash-lite
+
+**The end-to-end browser workflow passed.** The final run began at 14:38:03 UTC. It used the running Vite and Express servers, a fresh Chrome profile and synthetic text. Both application endpoints used live Gemini. The homepage example was not counted as an AI response.
+
+| Final Chrome run | HTTP | Elapsed | Returned result | Exact spans |
+|---|---:|---:|---|---:|
+| Original request | 200 | 3,356 ms | 7 findings | 3/3 |
+| Client reply | 200 | 1,835 ms | 2 proposals | 2/2 |
+
+These are single browser measurements from submitting through reading the JSON response. They include application and network time. They do not measure model-only latency or billing.
+
+## What the browser verified
+
+The client asked for three bakery website pages, no login and a launch “soon”. The reply requested five pages and offered to send the photos.
+
+- Entered from the landing page in dark mode and verified the preference persisted. The overview showed one confirmed requirement, one unclear requirement, four gaps and one exclusion. The counts summed to seven. The exclusion filter showed login.
+- Checked all five returned spans against the correct original or reply text. Confirmed that opening evidence restored the collapsed desktop source panel and highlighted the same wording in the 360-pixel dialog.
+- The six-area readiness calculation displayed 37.5/100. The risks view showed five Gemini suggestions. The score measures brief completeness and changes with the decisions extracted. It is not an accuracy measure.
+- Checked five priority questions, edited and copied the timing question, then opened Add answer with that question in context. The reply did not supply a launch date.
+- Compared the two proposals side by side. Rejected the five-page change and accepted photo ownership. Verified the summary, undo, redo, original message and reply tabs. The retained checklist contained only “[x] three pages”. Login and client-supplied photos did not become builder tasks.
+- Edited the scope label inline, checked the task, copied the brief and checklist, added a private note, explicitly saved, reloaded and resumed. The checked task and private note were restored. The combined client copy excluded the note and matched both previews.
+- Downloaded PDF (10,644 bytes) and Word (9,903 bytes). Checked extracted PDF text with pdftotext and inspected the DOCX document XML. Both contained the edited scope label, photos and checked state. Neither contained the private note marker, rejected five-page wording or Gemini suggestion label. Cleared the test draft and verified the storage key was removed. No uncaught page errors were observed.
+
+## Multilingual live verification
+
+The language tests ran through Express in process using the real provider. These are separate from the Chrome workflow. Each successful request below had two verified spans, two Gemini risk suggestions, no flags, a three-page website task and an explicit login exclusion. Each produced follow-up questions in the selected language.
+
+| Post-fix check | HTTP | Elapsed | Outcome |
+|---|---:|---:|---|
+| Marathi | 200 | 2,468 ms | Preserved “लॉगिन नको।” as an exclusion |
+| Hinglish | 200 | 2,042 ms | Preserved “Login nahi chahiye” as an exclusion |
+| Hindi, separate retry | 200 | 1,984 ms | Preserved “लॉगिन नहीं चाहिए।” as an exclusion |
+| Mixed-language reply to Hindi | 200 | 3,654 ms | Online payment classified as high-impact additional scope. Evidence passed and the task appeared after explicit acceptance. |
+
+## Failures and corrections
+
+- The initial Marathi call returned 503 MODEL_UNAVAILABLE. A retry returned HTTP 200 but left the explicit login exclusion unresolved. No login task was created. The initial output did not capture the exact validation flag, so the specific model error is unknown. The Gemini instructions now require verbatim negative wording. On a flagged negation or unsupported value in Devanagari or qualifying Hinglish input, the provider may use its existing single correction. The same evidence checks run again. A new controlled regression verifies that repeated unsupported wording stays unresolved and never creates work.
+- Initial Hindi and Hinglish checks passed. After the change, the first Hindi call returned 503 MODEL_UNAVAILABLE after 7,516 ms. A targeted repeat and its payment reply passed. The upstream availability failures are still possible. They were not silently retried by the application.
+- Two earlier live Chrome runs returned HTTP 200 on both routes. The first (3,463 / 1,907 ms) stopped when the test selected both the question context and change summary. The second (2,843 / 1,543 ms) stopped on a label selector for the status dropdown. Updated the harness to target the live summary and accessible combobox. An isolated manual export preflight passed before the final live rerun. The earlier runs each returned five findings. Differences in gaps and risk advice across runs are expected and the final pass does not establish general model accuracy.
+
+## Controlled regression checks after the fix
+
+TypeScript and ESLint passed. All 45 unit and integration tests passed, including the new bounded-correction regression. All 26 Playwright tests passed in 2.8 minutes, including the 360, 768, 1024 and 1440 pixel checks. The offline golden evaluator passed 20/20 with 38 matched quotes. These 20 cases used fixtures. The full historical live golden suite was not rerun in this workflow check.
+
+## Reproduction
+
+With authorized live settings and the development servers running, use `node tests/live.mjs` for Chrome and `node --env-file=.env --import tsx tests/live-v2.mjs` for language checks. Append Hindi, Marathi or Hinglish to the second command to test just that language. Live calls consume API quota. The Chrome test uses synthetic data, local clipboard permissions and a separate browser context. PDF text inspection requires pdftotext.
+
+# Earlier interface redesign verification
 
 Local Windows Chrome checks on 1 January 2027. The redesign retained the same backend, shared decision rules and Gemini configuration.
 
@@ -12,7 +62,7 @@ Local Windows Chrome checks on 1 January 2027. The redesign retained the same ba
 
 New Chrome checks exercise landing interactions, a persisted dark preference and tracked system mode, reduced motion, clipboard reading, five templates, keyboard analysis, exclusion counts, filters, source collapse and expansion, inline editing, undo and redo, task completion, ranked question editing and copy, section copy, reply decisions and reopening pending work. The new viewport matrix covers 360, 768, 1024 and 1440 CSS pixels. Existing tests include 720 pixels. Automated axe checks on selected screens and dialogs found no violations. Physical device and screen reader testing remain open. This is not a WCAG conformance certification.
 
-The local development server reported live Gemini configuration. A separate Chrome check opened the landing page, navigated to the workspace and completed manual evidence review and a checklist action without a page error. The automated suite used fixtures and controlled SDK responses. No fresh billable generation or live golden run was performed for this redesign. The live results below are historical. Vite still reports upstream Zod comment annotations and a large lazy PDF export chunk.
+The local development server reported live Gemini configuration. A separate Chrome check opened the landing page, navigated to the workspace and completed manual evidence review and a checklist action without a page error. The automated suite used fixtures and controlled SDK responses. At that stage no fresh live generation or live golden run had been performed. See the newer live verification above. The live results below are historical. Vite still reports upstream Zod comment annotations and a large lazy PDF export chunk.
 
 # BriefReady 2.0 verification
 

@@ -24,6 +24,42 @@ function run(text: string, findings: Candidate[]) {
   );
 }
 describe("regressions from live golden review", () => {
+  it("rechecks Marathi exclusion errors once and never turns unresolved wording into tasks", async () => {
+    const d = fresh("तीन पानांची वेबसाइट बनवा। लॉगिन नको।");
+    const source = d.sources[0];
+    const c: Candidate = {
+      key: "feature.auth",
+      category: "feature",
+      status: "Confirmed",
+      intent: "required",
+      label: "लॉगिन",
+      value: "लॉगिन",
+      reason: "Review",
+      question: null,
+      evidence: { sourceId: source.id, quote: "लॉगिन नको।", occurrence: null },
+    };
+    for (const correct of [true, false]) {
+      const provider = vi.fn(
+        async (_input: unknown, _signal: AbortSignal, correction?: string) => ({
+          findings: [
+            correction && correct
+              ? { ...c, value: "लॉगिन नको।", intent: "excluded" }
+              : c,
+          ],
+        }),
+      );
+      d.findings = await extract(
+        provider,
+        { source, language: "Marathi" },
+        new AbortController().signal,
+      );
+      expect(provider).toHaveBeenCalledTimes(2);
+      expect(d.findings[0].intent).toBe(correct ? "excluded" : "unknown");
+      expect(d.findings[0].status).toBe(correct ? "Confirmed" : "Unclear");
+      expect(tasks(d)).toEqual([]);
+      expect(prove(d.findings[0], d.sources)).toBe(true);
+    }
+  });
   it("keeps scope separate from vague delivery and design terms", async () => {
     const d = fresh("Create a modern portal quickly.");
     d.sources[0].id = "request";

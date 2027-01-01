@@ -15,10 +15,17 @@ for (const [language, text, count] of samples) {
   if (process.argv[2] && language !== process.argv[2]) continue;
   const d = fresh(text);
   const { id } = d.sources[0];
+  const start = Date.now();
   const response = await http(api)
     .post("/api/analyze")
     .send({ language, revision: 0, request: { id, text } });
-  console.log(language, response.status, response.body.code || "");
+  console.log(
+    language,
+    response.status,
+    Date.now() - start,
+    "ms",
+    response.body.code || "",
+  );
   if (response.status === 429) throw Error("Rate limited");
   try {
     assert.equal(response.status, 200);
@@ -27,6 +34,11 @@ for (const [language, text, count] of samples) {
     const advice = assess(d).risks.filter((r) => r.ai).length;
     console.log({
       verified,
+      spans: d.findings.flatMap((f) => f.spans).length,
+      excluded: d.findings
+        .filter((f) => f.intent === "excluded")
+        .map((f) => f.value),
+      flags: d.findings.flatMap((f) => f.flags),
       advice,
       work: tasks(d).map((f) => f.value),
       questions: d.findings.map((f) => f.question).filter(Boolean),
@@ -51,17 +63,26 @@ for (const [language, text, count] of samples) {
     );
     if (language === "Hindi") {
       const reply = { id: "change", text: "Online payment भी जोड़ो।" };
-      const change = await http(api)
-        .post("/api/replies/analyze")
-        .send({
-          language,
-          revision: 0,
-          reply,
-          sources: d.sources,
-          currentDecisions: d.findings,
-        });
+      const replyStart = Date.now();
+      const change = await http(api).post("/api/replies/analyze").send({
+        language,
+        revision: 0,
+        reply,
+        sources: d.sources,
+        currentDecisions: d.findings,
+      });
+      console.log(
+        "Mixed reply",
+        change.status,
+        Date.now() - replyStart,
+        "ms",
+        change.body.code || "",
+      );
       assert.equal(change.status, 200);
       const additions = change.body.proposals;
+      assert(
+        additions.every((p) => prove(p.after, [{ ...reply, kind: "reply" }])),
+      );
       console.log(
         "Mixed reply",
         additions.map((p) => scopeImpact(p).slice(0, 2)),

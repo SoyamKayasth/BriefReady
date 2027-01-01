@@ -93,6 +93,23 @@ export async function extract(
       if (data.source.kind === "request" && !findings.length) throw Error();
       const rows = findings.flatMap((c) => verifiedClaims(c, data.source));
       if (rows.length > 80) throw Error("SCHEMA");
+      // Ask for one grounded correction on a failed multilingual extraction.
+      // Persistently ambiguous results retain their flags and cannot become work.
+      if (
+        !i &&
+        /[\u0900-\u097f]|\bnahi+n?\b/i.test(data.source.text) &&
+        rows.some((f) =>
+          f.flags.some(
+            (flag) =>
+              flag === "Check exclusion or negation in context." ||
+              flag === "Value or quantity needs stronger evidence.",
+          ),
+        )
+      ) {
+        correction =
+          "Check source-language negation and value fidelity. Copy each affected clause exactly, retaining its actor and any exclusion. Keep all other decisions.";
+        continue;
+      }
       if (data.source.kind === "request") {
         // An all-gap answer cannot account for a direct instruction.
         if (

@@ -24,6 +24,7 @@ delete responseJsonSchema.$schema;
 const instructions = [
   ...spec.analysis_policy.system_prompt,
   ...v2.geminiInstructions,
+  "For an unambiguous refusal of a feature (including Marathi नको, Hindi नहीं चाहिए or Hinglish nahi chahiye), return Confirmed with intent excluded. Use the complete verbatim negative phrase for both value and evidence.quote, without adding a translated label or explanation. Preserve uncertainty and conditions as Unclear.",
   "Return no more than 80 findings. Use null for occurrence unless the same quote repeats, then use its zero-based occurrence index.",
   "Use stable lowercase keys like site.pages, content.owner and deadline.launch. Keep one key for conflicting versions of the same decision. Reuse current keys for replacements.",
   "For a Confirmed decision copy the exact source phrase for value, preserving the original number spelling, pronouns, owner and action. Do not paraphrase quantities or add context from a previous message. Missing requires unknown intent, null value and null evidence. Confirmed requires required or excluded intent. Deliverables and features are builder work only.",
