@@ -12,12 +12,14 @@ import {
 } from "shared";
 import { Modal, Editor } from "./Editor";
 export function Replies({
+  answer,
   d,
   mode,
   close,
   commit,
   persist,
 }: {
+  answer?: Finding;
   d: Base;
   mode: { available: boolean; mode: string };
   close: () => void;
@@ -31,7 +33,7 @@ export function Replies({
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [manual, setManual] = useState(false),
-    [key, setKey] = useState("");
+    [key, setKey] = useState(answer?.key || "");
   const ref = useRef<AbortController | null>(null);
   function cancel() {
     ref.current?.abort();
@@ -114,6 +116,12 @@ export function Replies({
               ? "Synthetic demo · Known examples only."
               : "Manual comparison stays in this tab."}
         </p>
+        {answer && (
+          <div className="notice">
+            <strong>{answer.label}</strong>
+            <p>{answer.question}</p>
+          </div>
+        )}
         <label>
           Client reply
           <textarea
@@ -158,7 +166,16 @@ export function Replies({
           return (
             <article key={p.id}>
               <strong>
-                {p.after.label} · {p.operation}
+                {p.after.label} ·{" "}
+                {
+                  {
+                    new: "Added",
+                    replace: "Modified",
+                    exclude: "Removed from scope",
+                    conflict: "Conflicting",
+                    clarify: "Clarified",
+                  }[p.operation]
+                }
               </strong>
               <div className="scopeChange">
                 <strong>
@@ -166,20 +183,31 @@ export function Replies({
                 </strong>
                 <p>{reason}</p>
               </div>
-              <p>Current · {p.before?.value || "To be confirmed"}</p>
-              {p.before?.spans.map((a, i) => (
-                <blockquote key={i} style={{ whiteSpace: "pre-wrap" }}>
-                  {a.quote}
-                </blockquote>
-              ))}
-              <p>
-                Candidate · {p.after.value} ({p.after.intent})
-              </p>
-              {p.evidence.map((a, i) => (
-                <blockquote key={i} style={{ whiteSpace: "pre-wrap" }}>
-                  {a.quote}
-                </blockquote>
-              ))}
+              <div className="comparison">
+                <div>
+                  <small>Current requirement</small>
+                  <p>
+                    {p.before?.value ||
+                      (p.before ? "To be confirmed" : "No previous decision")}
+                  </p>
+                  {p.before?.spans.map((a, i) => (
+                    <blockquote key={i} style={{ whiteSpace: "pre-wrap" }}>
+                      {a.quote}
+                    </blockquote>
+                  ))}
+                </div>
+                <div className={p.operation}>
+                  <small>Proposed change</small>
+                  <p>
+                    {p.after.value || "To be confirmed"} ({p.after.intent})
+                  </p>
+                  {p.evidence.map((a, i) => (
+                    <blockquote key={i} style={{ whiteSpace: "pre-wrap" }}>
+                      {a.quote}
+                    </blockquote>
+                  ))}
+                </div>
+              </div>
               <p>{p.after.question}</p>
               <small>{p.conflict}</small>
               <div className="actions">
@@ -226,6 +254,31 @@ export function Replies({
             </article>
           );
         })}
+        {busy && (
+          <div className="skeleton" role="status">
+            Comparing the reply with current decisions…
+          </div>
+        )}
+        {!!items.length && (
+          <div className="notice" aria-live="polite">
+            {items.filter((p) => p.disposition === "Accept").length} accepted ·{" "}
+            {
+              items.filter(
+                (p) =>
+                  p.disposition === "Reject" ||
+                  p.disposition === "Keep out of scope",
+              ).length
+            }{" "}
+            omitted ·{" "}
+            {
+              items.filter(
+                (p) =>
+                  p.disposition === "Leave open" || p.disposition === "Clarify",
+              ).length
+            }{" "}
+            left open · {items.filter((p) => !p.disposition).length} undecided
+          </div>
+        )}
         <p role="alert">{error}</p>
         {!!items.length && (
           <div className="actions">

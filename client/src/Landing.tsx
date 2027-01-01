@@ -1,296 +1,313 @@
+import { useState } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
-  Check,
-  CircleHelp,
-  FileCheck2,
+  Play,
   FileText,
-  Languages,
-  ListChecks,
-  MessageSquareText,
-  MoveRight,
-  ScanText,
   ShieldCheck,
+  ScanText,
+  GitCompare,
+  MessageSquareText,
   Sparkles,
-  TriangleAlert,
-  Plus,
+  Check,
+  ListChecks,
+  ClipboardPaste,
   FileDown,
+  Menu,
+  X,
   LockKeyhole,
+  ArrowUpRight,
 } from "lucide-react";
-import "@fontsource-variable/plus-jakarta-sans/index.css";
-import "@fontsource/caveat/latin-600.css";
+import { Appearance, Brand, Badge, type Status } from "./UI";
 import "./landing.css";
 
-function LandingNav() {
-  return (
-    <>
-      <nav className="landingNav" aria-label="Page sections">
-        <a href="#how">How it works</a>
-        <a href="#features">Features</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <a className="primary workspaceLink" href="/workspace">
-        Open workspace <ArrowUpRight />
-      </a>
-    </>
-  );
-}
-
-function Sample() {
-  return (
-    <figure
-      className="sample"
-      aria-label="Example of a client message turned into a project brief"
+const facts: {
+  status: Status;
+  label: string;
+  value: string;
+  question?: string;
+}[] = [
+  {
+    label: "Website scope",
+    status: "Confirmed",
+    value: "A three-page bakery website",
+  },
+  {
+    label: "Launch date",
+    status: "Unclear",
+    value: "As soon as possible",
+    question: "What date do you need the website to go live?",
+  },
+  {
+    label: "Content ownership",
+    status: "Missing",
+    value: "To be confirmed",
+    question: "Who will supply the photos and copy?",
+  },
+  {
+    label: "Online ordering",
+    status: "Excluded",
+    value: "Outside the launch scope",
+  },
+];
+function Demo() {
+  const [tab, set] = useState("Findings"),
+    [focus, select] = useState(0);
+  const link = (index: number, text: string) => (
+    <button
+      aria-pressed={focus === index}
+      className={facts[index].status}
+      onClick={() => {
+        set("Findings");
+        select(index);
+      }}
     >
-      <div className="sampleGrid" />
-      <div className="sheet">
-        <div className="sheetTop">
-          <FileCheck2 />
-          Project brief<span>Draft</span>
-        </div>
-        <div className="sampleRow">
-          <i>
-            <Check />
-          </i>
-          <div>
-            <b>Confirmed</b>
-            <p>3-page bakery website</p>
-          </div>
-        </div>
-        <div className="sampleRow unclear">
-          <i>
-            <CircleHelp />
-          </i>
-          <div>
-            <b>Unclear</b>
-            <p>Launch date — “soon”</p>
-          </div>
-        </div>
-        <div className="sampleRow missing">
-          <i>
-            <span>···</span>
-          </i>
-          <div>
-            <b>Missing</b>
-            <p>Page names and content</p>
-          </div>
-        </div>
-      </div>
-      <div className="bubble">
-        <div>
-          <MessageSquareText />
-          Client message
-        </div>
-        Can you build a <mark>3-page website</mark> for my bakery? Need it live{" "}
-        <mark>soon</mark>!
-      </div>
-      <svg
-        className="sketchArrow"
-        viewBox="0 0 100 115"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M8 6C77 5 91 57 60 58C30 59 50 8 79 48Q92 67 71 103M60 84L70 105L91 92"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <div className="sticky">
-        <b>Ask next</b>What date do you need to go live?
-      </div>
-    </figure>
+      {text}
+    </button>
   );
-}
-function Landing() {
   return (
-    <div className="landing">
-      <section className="intro wrap">
-        <div className="pitch">
-          <div className="eyebrow">
-            <Sparkles /> Built for freelancers
-          </div>
-          <h1>
-            Turn client chats
-            <br />
-            into{" "}
-            <em>
-              clear briefs.
-              <svg
-                viewBox="0 0 320 18"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 15Q138 -4 315 9Q173 5 53 16"
-                  fill="#ffb558"
-                  stroke="#ffb558"
-                  strokeWidth="3"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </em>
-          </h1>
+    <section className="demo card" aria-label="Interactive example">
+      <div className="demoTop bar">
+        <strong>
+          <i>
+            <FileText />
+          </i>
+          Bakery website
+        </strong>
+        <small>Interactive example</small>
+      </div>
+      <div className="demoGrid">
+        <div className="sampleSource">
+          <h2>
+            <MessageSquareText /> Client message
+          </h2>
           <p>
-            Paste a client message to see what’s confirmed, what’s missing and
-            what to ask before you quote.
+            Hi! We need {link(0, "a three-page website")} for our bakery. We’d
+            like to launch {link(1, "as soon as possible")}. Just a simple site,{" "}
+            {link(3, "no online ordering")} for now.
           </p>
-          <div className="actions">
-            <a className="primary" href="/workspace">
-              Start a brief <ArrowRight />
-            </a>
-            <a href="/workspace?example=1">
-              <FileText />
-              Try an example
-            </a>
-          </div>
           <small>
-            <ShieldCheck /> No sign-up required <span>·</span> Manual review
-            available
+            <ScanText /> Select a highlight to explore the evidence.
           </small>
         </div>
-        <Sample />
-      </section>
-      <section className="how" id="how">
-        <div className="wrap">
-          <div className="sectionLabel">How it works</div>
-          <h2>From message to brief in three steps</h2>
-          <div className="flow">
-            {[
-              {
-                Icon: MessageSquareText,
-                title: "Paste the request",
-                body: "Start with a chat, an email or notes from a client call.",
-              },
-              {
-                Icon: ScanText,
-                title: "Check the details",
-                body: "Trace each finding to the client’s words and flag gaps in scope.",
-              },
-              {
-                Icon: ListChecks,
-                title: "Share your brief",
-                body: "Copy the brief, checklist and follow-up questions or export a document.",
-              },
-            ].map(({ Icon, title, body }, i) => (
-              <div key={title}>
-                <i>
-                  <Icon />
-                </i>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
-                {i !== 2 && <MoveRight />}
-              </div>
+        <div className="sampleResult">
+          <nav aria-label="Example views">
+            {["Findings", "Questions", "Brief"].map((t) => (
+              <button key={t} aria-pressed={tab === t} onClick={() => set(t)}>
+                {t}
+              </button>
             ))}
+          </nav>
+          <div key={tab} className="enter">
+            {facts.map(({ status, label, value, question }, i) =>
+              tab === "Findings" ? (
+                <button
+                  key={label}
+                  className="demoRow"
+                  aria-pressed={focus === i}
+                  onClick={() => select(i)}
+                >
+                  <strong>{label}</strong>
+                  <Badge status={status} />
+                </button>
+              ) : tab === "Questions" ? (
+                question && <p key={label}>{question}</p>
+              ) : (
+                <p key={label}>
+                  <b>{label}</b> · {i === 1 ? "To be confirmed" : value}
+                </p>
+              ),
+            )}
+            {tab === "Findings" && (
+              <small aria-live="polite">
+                {facts[focus].question || facts[focus].value}
+              </small>
+            )}
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
-function LandingDetails() {
-  return (
-    <div className="landing">
-      <section id="features" className="featureList wrap">
-        <div className="sectionLabel">Features</div>
-        <h2>Know where the project stands</h2>
-        <div className="benefits">
-          {[
-            {
-              Icon: TriangleAlert,
-              title: "Readiness and risks",
-              body: "See which decisions need attention, from deliverables to approval.",
-            },
-            {
-              Icon: MessageSquareText,
-              title: "Scope changes",
-              body: "Compare client replies with the brief before accepting extra work.",
-            },
-            {
-              Icon: Languages,
-              title: "Four languages",
-              body: "Review English, Hindi, Marathi and Hinglish while keeping quotes in the original words.",
-            },
-            {
-              Icon: FileDown,
-              title: "PDF and Word exports",
-              body: "Create a client copy on your device. Private notes and risk advice stay out.",
-            },
-          ].map(({ Icon, title, body }) => (
-            <div key={title}>
-              <Icon />
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section id="faq" className="faq">
-        <div className="wrap">
-          <h2>Frequently asked questions</h2>
-          {[
-            [
-              "Can I use BriefReady without AI?",
-              "Yes. Choose manual review to select exact wording and build a brief yourself. In live AI mode, analysing a request shares the text with Google Gemini. Remove sensitive information first.",
-            ],
-            [
-              "Where is my brief saved?",
-              "Work stays in the current tab until you choose to save a draft in this browser. Anyone using the same browser profile can read a saved draft.",
-            ],
-            [
-              "Will my client receive anything automatically?",
-              "No. You decide what to copy, download and share. The readiness score is a guide, and you still need to confirm the scope with your client.",
-            ],
-          ].map(([q, a]) => (
-            <details key={q}>
-              <summary>
-                {q}
-                <Plus />
-              </summary>
-              <p>{a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-      <footer className="wrap bar">
-        <strong className="brand">
-          <i>
-            <FileCheck2 />
-          </i>
-          BriefReady
-        </strong>
-        <small>
-          <LockKeyhole />
-          You control what you share.
-        </small>
-        <a href="#top">Back to top ↑</a>
-      </footer>
-    </div>
-  );
-}
-
+const steps = [
+  [
+    ClipboardPaste,
+    "Paste the request",
+    "Start with an email, a chat or your notes from a client call.",
+  ],
+  [
+    ScanText,
+    "Check the details",
+    "Check the original wording and ask about unresolved decisions.",
+  ],
+  [
+    FileDown,
+    "Share your brief",
+    "Copy the agreed scope and checklist or download PDF and Word files.",
+  ],
+] as const;
+const tools = [
+  [
+    ShieldCheck,
+    "Evidence you can trace",
+    "Jump from a finding to the exact words that support it. Keep your own assumptions separate.",
+  ],
+  [
+    ListChecks,
+    "Questions in priority order",
+    "See up to five questions that matter most for scope, timing and responsibilities.",
+  ],
+  [
+    GitCompare,
+    "Changes you control",
+    "Compare client replies side by side and decide which changes enter the brief.",
+  ],
+] as const;
 export function LandingPage() {
+  const [open, toggle] = useState(false);
   return (
-    <>
-      <header id="top" className="homeHeader">
-        <div className="bar wrap">
-          <strong className="brand">
-            <i>
-              <FileCheck2 />
-            </i>
-            BriefReady
-          </strong>
-          <LandingNav />
+    <div className="home">
+      <header id="top">
+        <div className="wrap bar">
+          <Brand />
+          <nav
+            aria-label="Page sections"
+            id="sections"
+            className={open ? "visible" : ""}
+            onClick={() => toggle(false)}
+          >
+            <a href="#how">How it works</a>
+            <a href="#features">Features</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+          <div className="actions">
+            <Appearance />
+            <a className="btn primary launch" href="/workspace">
+              Open workspace <ArrowUpRight />
+            </a>
+            <button
+              className="menu"
+              aria-label="Menu"
+              aria-expanded={open}
+              aria-controls="sections"
+              onClick={() => toggle(!open)}
+            >
+              {open ? <X /> : <Menu />}
+            </button>
+          </div>
         </div>
       </header>
       <main>
-        <Landing />
-        <LandingDetails />
+        <div className="hero">
+          <svg
+            className="waves"
+            viewBox="0 0 1440 600"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {Array.from({ length: 18 }, (_, i) => (
+              <path
+                key={i}
+                d={
+                  "M-20 " +
+                  (155 + i * 13) +
+                  " Q230 " +
+                  (180 + i * 19) +
+                  " 390 520 T890 540 Q1100 " +
+                  (530 - i * 14) +
+                  " 1460 " +
+                  (130 + i * 12)
+                }
+              />
+            ))}
+          </svg>
+          <div className="pitch wrap">
+            <div className="pill">
+              <Sparkles /> AI-assisted requirement analysis
+            </div>
+            <h1>
+              Turn client messages into
+              <br /> <em>clear project briefs.</em>
+            </h1>
+            <p>
+              See what’s confirmed, spot gaps in scope and ask the right
+              questions before you quote.
+            </p>
+            <div className="actions">
+              <a href="/workspace" className="btn primary">
+                Analyse a Requirement <ArrowRight />
+              </a>
+              <a href="/workspace?example=1" className="btn">
+                <Play /> Try an Example
+              </a>
+            </div>
+            <small>
+              <Check /> No account needed <span>·</span>
+              <LockKeyhole /> Manual review available
+            </small>
+          </div>
+          <Demo />
+        </div>
+        {[steps, tools].map((list, i) => (
+          <section className="band" key={i} id={i ? "features" : "how"}>
+            <div className="wrap">
+              <div className="kicker">{i ? "Features" : "How it works"}</div>
+              <h2>
+                {i ? "Stay in control of scope" : "From request to handoff"}
+              </h2>
+              <div className="trio">
+                {list.map(([Icon, title, body], n) => (
+                  <div key={title}>
+                    <i>
+                      <Icon />
+                    </i>
+                    {!i && <small>Step 0{n + 1}</small>}
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
+        <section id="privacy" className="wrap privacyBox">
+          <ShieldCheck />
+          <div>
+            <h2>Choose how to review your work</h2>
+            <p>
+              Manual review runs in this browser. Live analysis sends the
+              request to Google Gemini. There’s no local AI model running on
+              your device. Remove sensitive details before using AI.
+            </p>
+          </div>
+        </section>
+        <section id="faq" className="faq">
+          <h2>Frequently asked questions</h2>
+          {[
+            [
+              "Where is my work saved?",
+              "Work stays in the tab until you choose to save a draft on this device. Other users of the browser profile can read a saved draft.",
+            ],
+            [
+              "What languages are supported?",
+              "English, Hindi, Marathi and Hinglish. Evidence stays in the client’s original words.",
+            ],
+            [
+              "Is anything sent to my client?",
+              "You decide what to share. Private notes and risk guidance stay out of copies and downloads.",
+            ],
+          ].map(([q, a]) => (
+            <details key={q}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </section>
       </main>
-    </>
+      <footer className="wrap bar">
+        <Brand />
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </div>
   );
 }

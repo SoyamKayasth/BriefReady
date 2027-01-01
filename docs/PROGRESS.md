@@ -83,3 +83,14 @@ Verified the homepage in Chrome at 360 and 1440 pixels, including desktop access
 ## Separate workspace page
 
 The homepage at / contains the introduction, workflow guide, features and FAQ. Start a brief and Open workspace navigate to /workspace. Try an example uses /workspace?example=1 and fills the request without submitting it. Saved draft recovery and analysis stay on the workspace page. The production server serves direct workspace visits and refreshes. Chrome navigation tests cover both links, browser Back, refresh and example loading at 360 and 1440 pixels.
+
+## Interface redesign
+
+The audit found overlapping status counts, a long review screen, a single template, no redo and a single server response with no progress stream. The rollout kept the Express and shared logic intact.
+
+1. Replaced the previous marketing typography with locally hosted Inter and shared appearance tokens. Added light, dark and system controls, a responsive menu, an interactive sample and privacy information.
+2. Added five sample types, clipboard input, clear, keyboard submission, request validation and cancellable processing with manual recovery. Separated the workspace bundle from the landing entry point.
+3. Added mutually exclusive status counts, filtering, a distribution bar, a collapsible desktop source panel, message navigation, source highlights and evidence cards.
+4. Reused the verified editor inside expandable brief sections. Added section copy, grouped checklists, completion feedback, redo, question filters and a reply path for answers.
+5. Added before and after comparisons, a summary before applying choices and accessible loading and feedback states. Kept private notes, exclusions and checked work separate.
+6. Verified desktop and mobile interactions, fixed long evidence wrapping and reviewed local Chrome previews. See [testing](TESTING.md).

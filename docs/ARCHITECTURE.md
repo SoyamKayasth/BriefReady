@@ -46,3 +46,11 @@ Both analysis routes accept an optional language enum. The Gemini adapter reads 
 shared/src/review.ts calculates the six weighted means on demand. Confirmed and verified decisions earn full credit, unclear ones half. Missing, unassessed, conflicting and flagged decisions earn zero. Scope impact uses the compared decisions, operation, category and complexity indicators. Ratings describe possible effort without estimating prices or dates.
 
 client/src/Insights.tsx shows the breakdown, risk evidence and export preview. client/src/documents.ts loads pdfmake or docx on demand, using the same groups, lines, tasks and questions as plain text. Local Noto fonts support Devanagari in PDF. Word uses the reader's installed fonts. Downloads use temporary blob URLs. No document endpoint or persistent export cache is needed. Optional language and risk fields keep old drafts readable.
+
+## Interface and navigation
+
+The entry point serves the landing page immediately and loads Workspace.tsx on demand for /workspace. The workspace owns snapshots, edit history, active evidence, save state, network cancellation and manual recovery. UI.tsx supplies appearance, branding and status components. Intake.tsx handles clipboard, examples and language selection. Analysis.tsx renders source highlights, filters, brief sections, work groups and ranked questions. Editor.tsx uses the same evidence validator in a modal or inline. Replies.tsx retains the explicit comparison and application workflow.
+
+Only accepted results that pass the shared draft schema and proof check enter the review. The server still returns one response per request. The interface reports validation, waiting for analysis, checking returned evidence and preparing the view. No extra provider requests, simulated percentages or generated confidence scores are involved. Project samples and the demo are local text. The readiness rubric and ranked question selector remain in shared.
+
+CSS custom properties, native dialogs, disclosure controls, progress elements and reduced-motion media queries provide the interface without an additional animation or chart library. Desktop supports collapsing the source panel. Up to 800 pixels, sources stack above results and evidence opens in a dialog.

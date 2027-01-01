@@ -2,6 +2,18 @@
 
 Review an English, Hindi, Marathi or Hinglish client message before quoting. Verify the words behind each decision, keep questions open and copy the brief, builder checklist and up to five questions. No account or database.
 
+## Using the redesigned workspace
+
+The homepage at `/` includes an interactive bakery example. It is an illustration and makes no analysis requests. **Analyse a Requirement** and **Open workspace** go to `/workspace`. **Try an Example** preloads sample text without submitting it.
+
+* Select Light, Dark or System in the header. System follows device settings. A separate browser preference remembers explicit choices.
+* Paste the client’s words, or choose a website, mobile app, e-commerce, UI/UX or software sample. Samples replace text only with your permission. They do not change the AI prompt. The local fixture engine recognises a limited set of test messages. All five samples work for manual review and can be submitted in live mode.
+* Choose a review language. Ctrl+Enter or ⌘+Enter in the request field starts analysis when available. Manual review stays in your browser.
+* Select a status count or bar segment to filter the findings. Select a quote to locate the original wording. You can hide the source on desktop. On narrow screens, evidence opens in a keyboard-accessible dialog.
+* Open **Brief & checklist** to edit supported decisions inline, expand sections, copy sections and tick confirmed tasks. **Undo** and **Redo** work in this tab. Save explicitly to keep a snapshot on this device. Personal notes stay separate from client copies.
+* **Questions** shows up to five ranked gaps. **Add answer** opens reply comparison with the question in context. Compare the old and new wording, review the summary and choose what to apply. Open proposals remain pending.
+* The readiness breakdown uses the existing decision weights. The status distribution counts each finding once, including confirmed exclusions in their own category.
+
 ## Run locally
 
 Tested with Node 22.22.2, npm 10.9.7 and Windows Chrome. Use Node 22.22+ in the 22 line. From the project root in PowerShell run

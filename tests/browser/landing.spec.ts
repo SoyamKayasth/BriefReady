@@ -12,7 +12,10 @@ for (const width of [360, 1440]) {
       });
       await page.goto("/");
       await page.evaluate(() => document.fonts.ready.then(() => true));
-      await page.screenshot({ path: "test-results/landing-" + width + ".png" });
+      await page.screenshot({
+        animations: "disabled",
+        path: "test-results/landing-" + width + ".png",
+      });
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);
@@ -30,7 +33,7 @@ for (const width of [360, 1440]) {
         await page.getByText("Back to top").click();
       }
       await expect(page.locator("#request")).toHaveCount(0);
-      for (const name of ["Start a brief", "Open workspace"]) {
+      for (const name of ["Analyse a Requirement", "Open workspace"]) {
         await page.getByRole("link", { name, exact: true }).click();
         await expect(page).toHaveURL(/\/workspace$/);
         await expect(page.locator("#request")).toHaveValue("");
@@ -39,10 +42,10 @@ for (const width of [360, 1440]) {
         await expect(page.locator("#request")).toBeVisible();
         await page.goBack();
         await expect(
-          page.getByText("Start a brief", { exact: true }),
+          page.getByText("Analyse a Requirement", { exact: true }),
         ).toBeVisible();
       }
-      await page.getByRole("link", { name: "Try an example" }).click();
+      await page.getByRole("link", { name: "Try an Example" }).click();
       await expect(page).toHaveURL(/\/workspace\?example=1$/);
       await expect(page.locator("#request")).toHaveValue(
         "Build a modern website quickly.",

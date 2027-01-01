@@ -49,6 +49,7 @@ export function Editor({
   save,
   note,
   proposal = false,
+  inline = false,
 }: {
   source: Source;
   original?: Finding;
@@ -57,6 +58,7 @@ export function Editor({
   save: (f: Finding) => void;
   note: (text: string) => void;
   proposal?: boolean;
+  inline?: boolean;
 }) {
   const [label, setLabel] = useState(original?.label || ""),
     [category, setCategory] = useState<Candidate["category"]>(
@@ -79,194 +81,200 @@ export function Editor({
     missing = status === "Missing",
     unresolved = missing || status === "Unclear",
     personal = status === "Personal note";
-  return (
+  const form = (
+    <form
+      onSubmit={(ev) => {
+        ev.preventDefault();
+        if (personal) {
+          if (value.trim()) note(value);
+          return;
+        }
+        const selected = options.length === 1 ? 0 : occ;
+        if (!missing && (selected === null || !options[selected]))
+          return setError("Choose an exact passage or save a personal note.");
+        const result = candidate.safeParse({
+          key: original?.key || uid(),
+          category,
+          label,
+          value: missing ? null : value,
+          status: status === "Excluded" ? "Confirmed" : status,
+          intent:
+            status === "Excluded"
+              ? "excluded"
+              : unresolved
+                ? "unknown"
+                : "required",
+          question: unresolved ? question : null,
+          reason:
+            reason || (!unresolved ? "Reviewed against client wording." : ""),
+          evidence: missing
+            ? null
+            : { sourceId: source.id, quote, occurrence: selected },
+        });
+        if (!result.success)
+          return setError(
+            "Fill the label and relevant fields, including a reason and question for gaps.",
+          );
+        const f = verify(result.data, source, !proposal);
+        if (proposal && f.flags.length)
+          return setError("Please check the quote or propose this as unclear.");
+        if (
+          !proposal &&
+          (f.flags.some((x) => x.startsWith("Value")) ||
+            (original && f.flags.length && value !== original.value))
+        ) {
+          note(value);
+          return;
+        }
+        save({ ...f, id: proposal ? f.id : original?.id || f.id });
+      }}
+    >
+      <label>
+        Status
+        <select value={status} onChange={(e) => setStatus(e.target.value)}>
+          {[
+            "Confirmed",
+            "Excluded",
+            "Unclear",
+            ...(proposal ? [] : ["Missing", "Personal note"]),
+          ].map((x) => (
+            <option key={x}>{x}</option>
+          ))}
+        </select>
+      </label>
+      {!personal && (
+        <div className="pair">
+          <label>
+            Field
+            <input
+              maxLength={100}
+              required
+              value={label}
+              onChange={(e) => setLabel(e.target.value)}
+            />
+          </label>
+          <label>
+            Category
+            <select
+              value={category}
+              onChange={(e) =>
+                setCategory(e.target.value as Candidate["category"])
+              }
+            >
+              {categories.map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+      )}
+      {!personal && !missing && (
+        <>
+          <label>
+            Find exact evidence in {source.kind}
+            <textarea
+              rows={2}
+              maxLength={1000}
+              value={quote}
+              onChange={(e) => {
+                setQuote(e.target.value);
+                setOcc(null);
+                if (!value || value === quote)
+                  setValue(e.target.value.length <= 500 ? e.target.value : "");
+              }}
+            />
+          </label>
+          {options.length > 1 ? (
+            <label>
+              Choose occurrence
+              <select
+                value={occ ?? ""}
+                onChange={(e) =>
+                  setOcc(e.target.value === "" ? null : Number(e.target.value))
+                }
+              >
+                <option value="">Select location</option>
+                {options.map((m, i) => (
+                  <option key={i} value={i}>
+                    {m.start} ·{" "}
+                    {source.text.slice(Math.max(0, m.start - 30), m.end + 30)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : (
+            <small>
+              {options.length
+                ? "Exact match"
+                : "Enter a phrase from the source"}
+            </small>
+          )}
+        </>
+      )}
+      {!missing && (
+        <label>
+          {personal ? "Personal note" : "Value"}
+          <input
+            required
+            maxLength={500}
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+          />
+        </label>
+      )}
+      {unresolved && (
+        <>
+          <label>
+            Why it matters
+            <input
+              required
+              maxLength={500}
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+            />
+          </label>
+          <label>
+            Follow-up question
+            <input
+              required
+              maxLength={300}
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+            />
+          </label>
+        </>
+      )}
+      {!personal && !missing && (
+        <label className="check">
+          <input type="checkbox" required />I checked the meaning, owner and
+          scope against the source.
+        </label>
+      )}
+      <small>
+        Unsupported edits stay separate from confirmed work. Personal notes are
+        kept out of copies.
+      </small>
+      <div role="alert">{error}</div>
+      <div className="actions">
+        <button className="primary">Save detail</button>
+        {inline && (
+          <button type="button" onClick={close}>
+            Cancel
+          </button>
+        )}
+      </div>
+    </form>
+  );
+  return inline ? (
+    <div className="inlineEdit">{form}</div>
+  ) : (
     <Modal
       title={
         proposal ? "Propose a change" : original ? "Edit detail" : "Add detail"
       }
       close={close}
     >
-      <form
-        onSubmit={(ev) => {
-          ev.preventDefault();
-          if (personal) {
-            if (value.trim()) note(value);
-            return;
-          }
-          const selected = options.length === 1 ? 0 : occ;
-          if (!missing && (selected === null || !options[selected]))
-            return setError("Choose an exact passage or save a personal note.");
-          const result = candidate.safeParse({
-            key: original?.key || uid(),
-            category,
-            label,
-            value: missing ? null : value,
-            status: status === "Excluded" ? "Confirmed" : status,
-            intent:
-              status === "Excluded"
-                ? "excluded"
-                : unresolved
-                  ? "unknown"
-                  : "required",
-            question: unresolved ? question : null,
-            reason:
-              reason || (!unresolved ? "Reviewed against client wording." : ""),
-            evidence: missing
-              ? null
-              : { sourceId: source.id, quote, occurrence: selected },
-          });
-          if (!result.success)
-            return setError(
-              "Fill the label and relevant fields, including a reason and question for gaps.",
-            );
-          const f = verify(result.data, source, !proposal);
-          if (proposal && f.flags.length)
-            return setError(
-              "Please check the quote or propose this as unclear.",
-            );
-          if (
-            !proposal &&
-            (f.flags.some((x) => x.startsWith("Value")) ||
-              (original && f.flags.length && value !== original.value))
-          ) {
-            note(value);
-            return;
-          }
-          save({ ...f, id: proposal ? f.id : original?.id || f.id });
-        }}
-      >
-        <label>
-          Status
-          <select value={status} onChange={(e) => setStatus(e.target.value)}>
-            {[
-              "Confirmed",
-              "Excluded",
-              "Unclear",
-              ...(proposal ? [] : ["Missing", "Personal note"]),
-            ].map((x) => (
-              <option key={x}>{x}</option>
-            ))}
-          </select>
-        </label>
-        {!personal && (
-          <div className="pair">
-            <label>
-              Field
-              <input
-                maxLength={100}
-                required
-                value={label}
-                onChange={(e) => setLabel(e.target.value)}
-              />
-            </label>
-            <label>
-              Category
-              <select
-                value={category}
-                onChange={(e) =>
-                  setCategory(e.target.value as Candidate["category"])
-                }
-              >
-                {categories.map((x) => (
-                  <option key={x}>{x}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-        )}
-        {!personal && !missing && (
-          <>
-            <label>
-              Find exact evidence in {source.kind}
-              <textarea
-                rows={2}
-                maxLength={1000}
-                value={quote}
-                onChange={(e) => {
-                  setQuote(e.target.value);
-                  setOcc(null);
-                  if (!value || value === quote)
-                    setValue(
-                      e.target.value.length <= 500 ? e.target.value : "",
-                    );
-                }}
-              />
-            </label>
-            {options.length > 1 ? (
-              <label>
-                Choose occurrence
-                <select
-                  value={occ ?? ""}
-                  onChange={(e) =>
-                    setOcc(
-                      e.target.value === "" ? null : Number(e.target.value),
-                    )
-                  }
-                >
-                  <option value="">Select location</option>
-                  {options.map((m, i) => (
-                    <option key={i} value={i}>
-                      {m.start} ·{" "}
-                      {source.text.slice(Math.max(0, m.start - 30), m.end + 30)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : (
-              <small>
-                {options.length
-                  ? "Exact match"
-                  : "Enter a phrase from the source"}
-              </small>
-            )}
-          </>
-        )}
-        {!missing && (
-          <label>
-            {personal ? "Personal note" : "Value"}
-            <input
-              required
-              maxLength={500}
-              value={value}
-              onChange={(e) => setValue(e.target.value)}
-            />
-          </label>
-        )}
-        {unresolved && (
-          <>
-            <label>
-              Why it matters
-              <input
-                required
-                maxLength={500}
-                value={reason}
-                onChange={(e) => setReason(e.target.value)}
-              />
-            </label>
-            <label>
-              Follow-up question
-              <input
-                required
-                maxLength={300}
-                value={question}
-                onChange={(e) => setQuestion(e.target.value)}
-              />
-            </label>
-          </>
-        )}
-        {!personal && !missing && (
-          <label className="check">
-            <input type="checkbox" required />I checked the meaning, owner and
-            scope against the source.
-          </label>
-        )}
-        <small>
-          Unsupported edits stay separate from confirmed work. Personal notes
-          are kept out of copies.
-        </small>
-        <div role="alert">{error}</div>
-        <button className="primary">Save detail</button>
-      </form>
+      {form}
     </Modal>
   );
 }

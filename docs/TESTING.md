@@ -1,3 +1,19 @@
+# Interface redesign verification
+
+Local Windows Chrome checks on 1 January 2027. The redesign retained the same backend, shared decision rules and Gemini configuration.
+
+| Check | Result |
+|---|---|
+| TypeScript and ESLint | Passed |
+| Vitest and Supertest | 44 passed |
+| Golden fixtures | 20/20 passed with 38 matching quotes |
+| Playwright | 26 passed, including six new redesign tests |
+| Production build and smoke | Passed, including direct workspace refresh and both document downloads |
+
+New Chrome checks exercise landing interactions, a persisted dark preference and tracked system mode, reduced motion, clipboard reading, five templates, keyboard analysis, exclusion counts, filters, source collapse and expansion, inline editing, undo and redo, task completion, ranked question editing and copy, section copy, reply decisions and reopening pending work. The new viewport matrix covers 360, 768, 1024 and 1440 CSS pixels. Existing tests include 720 pixels. Automated axe checks on selected screens and dialogs found no violations. Physical device and screen reader testing remain open. This is not a WCAG conformance certification.
+
+The local development server reported live Gemini configuration. A separate Chrome check opened the landing page, navigated to the workspace and completed manual evidence review and a checklist action without a page error. The automated suite used fixtures and controlled SDK responses. No fresh billable generation or live golden run was performed for this redesign. The live results below are historical. Vite still reports upstream Zod comment annotations and a large lazy PDF export chunk.
+
 # BriefReady 2.0 verification
 
 Local Windows and Chrome, 1 January 2027. Results below use the v2 prompt extending the unchanged original master.

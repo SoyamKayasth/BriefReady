@@ -11,3 +11,5 @@ The lockfile records exact packages and licenses. React, React DOM, Vite, Expres
 
 
 Version 2 adds pdfmake and docx for local file generation. Noto Sans Devanagari regular and bold are packaged via @expo-google-fonts/noto-sans-devanagari. See client/public/OFL-NotoSansDevanagari.txt for the SIL Open Font License. Browser tests use fflate to inspect Word documents. The readiness weights and impact rules are product heuristics. No empirical accuracy or project delivery guarantee is implied.
+
+The redesigned web interface uses locally packaged Inter Variable from @fontsource-variable/inter. See client/public/OFL-Inter.txt. The interactive homepage demonstration and sample messages are illustrative. No client data or measured usage statistics are included.

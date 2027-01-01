@@ -32,7 +32,11 @@ for (const width of [360, 768, 1440, 720]) {
     await p.setViewportSize({ width, height: 850 });
     await p.goto("/workspace");
     await expect(p.getByText("Analyse request")).toBeEnabled();
-    if (width === 1440) await p.screenshot({ path: "test-results/intake.png" });
+    if (width === 1440)
+      await p.screenshot({
+        animations: "disabled",
+        path: "test-results/intake.png",
+      });
     await p.getByText("Load example").press("Enter");
     expect(
       await p.evaluate(() => document.documentElement.scrollWidth),
@@ -51,7 +55,10 @@ for (const width of [360, 768, 1440, 720]) {
       await p.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
     if (width === 1440) {
-      await p.screenshot({ path: "test-results/review.png" });
+      await p.screenshot({
+        animations: "disabled",
+        path: "test-results/review.png",
+      });
       const result = await new AxeBuilder({ page: p }).analyze();
       expect(result.violations.map((v) => [v.id, v.nodes[0].target])).toEqual(
         [],
