@@ -45,6 +45,21 @@ try {
     await page.getByText("Review manually").click();
     await page.locator(".source").waitFor();
     assert.equal(await page.locator(".source b").count(), 0);
+    await page.getByText("Add detail", { exact: true }).click();
+    await page.getByLabel("Field").fill("Heading");
+    await page
+      .getByLabel("Find exact")
+      .fill("Show <b>Welcome</b> on the homepage.");
+    await page.getByRole("checkbox").check();
+    await page.getByText("Save detail").click();
+    await page.getByText("Export", { exact: true }).click();
+    for (const format of ["PDF", "Word"]) {
+      const [file] = await Promise.all([
+        page.waitForEvent("download"),
+        page.getByText("Download " + format).click(),
+      ]);
+      assert(readFileSync(await file.path()).length > 1000);
+    }
     assert(!logs.join("").includes(probe));
     console.log(
       "Production health, fixture guard, safe errors/logs, HTML escaping, browser and bundle checks passed.",

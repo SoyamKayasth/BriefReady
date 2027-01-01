@@ -4,6 +4,7 @@ import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
 import {
   request,
+  language,
   uid,
   type Source,
   reply,
@@ -15,6 +16,7 @@ import {
 import { createGeminiProvider } from "./gemini.ts";
 import { extract, Failure, fixture, type Provider } from "./provider.ts";
 const body = z.strictObject({
+  language: language.optional(),
   request,
   revision: z.number().int().nonnegative(),
 });
@@ -98,6 +100,7 @@ export function app(env: NodeJS.ProcessEnv = process.env, injected?: Provider) {
     express.json({ limit: "256kb" }),
   );
   const replyBody = z.strictObject({
+    language: language.optional(),
     revision: body.shape.revision,
     reply,
     sources: z.array(sourceSchema).min(1).max(100),
@@ -170,7 +173,11 @@ export function app(env: NodeJS.ProcessEnv = process.env, injected?: Provider) {
     res.once("close", () => controller.abort());
     try {
       const findings = await Promise.race([
-        extract(provider, { source, current: context }, signal),
+        extract(
+          provider,
+          { source, current: context, language: data.language },
+          signal,
+        ),
         new Promise<never>((_, reject) =>
           signal.addEventListener("abort", () => reject(Error())),
         ),

@@ -26,8 +26,65 @@ export function separateModifiers(c: Candidate): Candidate {
     .replace(timing, "")
     .replace(/\s+/g, " ")
     .replace(/\s+([.,!?])/g, "$1")
+    .replace(/\ba (app|application|interface)\b/gi, "an $1")
     .trim();
   return value !== c.value ? candidate.parse({ ...c, value }) : c;
+}
+
+// An explicit supply statement establishes availability, not an owner's identity.
+function suppliedAssets(input: Finding[], source: Source) {
+  const phrase = source.text.match(
+    /\bwith ((?:supplied|provided) (?:text|copy|images|photos)(?: and (?:text|copy|images|photos))?)\b/i,
+  );
+  if (
+    !phrase ||
+    input.length >= 80 ||
+    /\b(?:if|unless|not|maybe|without)\b/i.test(source.text)
+  )
+    return input;
+  const quote = phrase[1];
+  const covers = (text: string) => {
+    const words = /\b(?:copy|copywriting|text|written)\b/i;
+    const pictures = /\b(?:photos?|images?|pictures?)\b/i;
+    const kinds = [words, pictures].filter((pattern) => pattern.test(text));
+    return kinds.length > 0 && kinds.every((pattern) => pattern.test(quote));
+  };
+  const fact = verify(
+    candidate.parse({
+      key: "content.supplied",
+      category: "constraint",
+      label: "Supplied materials",
+      value: quote,
+      status: "Confirmed",
+      intent: "required",
+      reason: "The request specifies supplied materials.",
+      question: null,
+      evidence: { sourceId: source.id, quote, occurrence: null },
+    }),
+    source,
+  );
+  if (fact.status !== "Confirmed") return input;
+  const rows = input.filter(
+    (f) =>
+      !(
+        f.status === "Missing" &&
+        f.category === "responsibility" &&
+        covers(f.question || "") &&
+        /\b(?:provide|providing|supply|supplying|responsible|source)\b/i.test(
+          f.question || "",
+        )
+      ),
+  );
+  if (
+    !rows.some(
+      (f) =>
+        f.key === fact.key ||
+        (f.status === "Confirmed" &&
+          f.value?.toLowerCase().includes(quote.toLowerCase())),
+    )
+  )
+    rows.push(fact);
+  return rows;
 }
 
 // Supply questions only for unaddressed dimensions of a new product.
@@ -37,7 +94,7 @@ export function reviewCoverage(input: Finding[], s: Source) {
     /\b(?:websites?|sites?|web|pages?|homepages?|landing|webpages?)\b/i.test(
       s.text,
     );
-  const rows = input.filter(
+  const rows = suppliedAssets(input, s).filter(
     (f) =>
       website ||
       f.status !== "Missing" ||

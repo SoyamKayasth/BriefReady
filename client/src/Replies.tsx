@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import {
   active,
+  scopeImpact,
   apply,
   compare,
   uid,
@@ -62,6 +63,7 @@ export function Replies({
     setBusy(true);
     setError("");
     const body = JSON.stringify({
+      language: d.language,
       sources: d.sources,
       currentDecisions: active(d),
       reply: { id: s.id, text: s.text },
@@ -151,47 +153,79 @@ export function Replies({
             </button>
           </>
         )}
-        {items.map((p) => (
-          <article key={p.id}>
-            <strong>
-              {p.after.label} · {p.operation}
-            </strong>
-            <p>Current · {p.before?.value || "To be confirmed"}</p>
-            {p.before?.spans.map((a, i) => (
-              <blockquote key={i} style={{ whiteSpace: "pre-wrap" }}>
-                {a.quote}
-              </blockquote>
-            ))}
-            <p>
-              Candidate · {p.after.value} ({p.after.intent})
-            </p>
-            {p.evidence.map((a, i) => (
-              <blockquote key={i} style={{ whiteSpace: "pre-wrap" }}>
-                {a.quote}
-              </blockquote>
-            ))}
-            <p>{p.after.question}</p>
-            <small>{p.conflict}</small>
-            <div className="actions">
-              {(["Accept", "Reject", "Leave open"] as const).map((t) => (
-                <button
-                  key={t}
-                  disabled={t === "Accept" && p.operation === "conflict"}
-                  aria-pressed={p.disposition === t}
-                  onClick={() =>
-                    save(
-                      items.map((x) =>
-                        x === p ? { ...x, disposition: t } : x,
-                      ),
-                    )
-                  }
-                >
-                  {t}
-                </button>
+        {items.map((p) => {
+          const [kind, impact, reason] = scopeImpact(p);
+          return (
+            <article key={p.id}>
+              <strong>
+                {p.after.label} · {p.operation}
+              </strong>
+              <div className="scopeChange">
+                <strong>
+                  {kind} · {impact} impact
+                </strong>
+                <p>{reason}</p>
+              </div>
+              <p>Current · {p.before?.value || "To be confirmed"}</p>
+              {p.before?.spans.map((a, i) => (
+                <blockquote key={i} style={{ whiteSpace: "pre-wrap" }}>
+                  {a.quote}
+                </blockquote>
               ))}
-            </div>
-          </article>
-        ))}
+              <p>
+                Candidate · {p.after.value} ({p.after.intent})
+              </p>
+              {p.evidence.map((a, i) => (
+                <blockquote key={i} style={{ whiteSpace: "pre-wrap" }}>
+                  {a.quote}
+                </blockquote>
+              ))}
+              <p>{p.after.question}</p>
+              <small>{p.conflict}</small>
+              <div className="actions">
+                {(
+                  [
+                    "Accept",
+                    "Reject",
+                    "Leave open",
+                    "Keep out of scope",
+                    "Clarify",
+                  ] as const
+                ).map((t) => (
+                  <button
+                    key={t}
+                    disabled={t === "Accept" && p.operation === "conflict"}
+                    aria-pressed={p.disposition === t}
+                    onClick={() =>
+                      save(
+                        items.map((x) =>
+                          x === p ? { ...x, disposition: t } : x,
+                        ),
+                      )
+                    }
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+              {p.disposition === "Clarify" && (
+                <p>
+                  {p.after.question ||
+                    "Could you confirm whether " +
+                      p.after.label +
+                      " is required for this release?"}{" "}
+                  This will stay open.
+                </p>
+              )}
+              {p.disposition === "Keep out of scope" && (
+                <p>
+                  The proposed change will be omitted. Existing approved work
+                  stays unchanged.
+                </p>
+              )}
+            </article>
+          );
+        })}
         <p role="alert">{error}</p>
         {!!items.length && (
           <div className="actions">

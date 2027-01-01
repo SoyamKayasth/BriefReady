@@ -447,3 +447,64 @@ input[type="checkbox"] {
     margin-top: 24px;
   }
 }
+.readiness,
+.scoreRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  margin: 12px 0;
+  background: #effaf7;
+  border: 1px solid #c3e4dc;
+  border-radius: 12px;
+  color: #105b50;
+}
+progress {
+  min-width: 0;
+  width: 100%;
+  accent-color: var(--teal);
+}
+.scoreRow {
+  grid-template-columns: minmax(105px, 1fr) 1fr auto;
+  background: white;
+  margin: 0;
+  border-radius: 0;
+  border-width: 0 0 1px;
+  padding: 10px 0;
+}
+.insights {
+  padding: 0 10px 18px;
+}
+.severity {
+  background: #dff5f1;
+  color: #104f47;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.High {
+  background: #ffe6df;
+  color: #892813;
+}
+.Medium,
+.scopeChange {
+  background: #fff4dc;
+  color: #754705;
+}
+.scopeChange {
+  padding: 10px;
+  border-radius: 8px;
+}
+.scopeChange p {
+  margin: 4px 0;
+}
+@media (max-width: 600px) {
+  .readiness {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .scoreRow {
+    gap: 6px;
+  }
+}

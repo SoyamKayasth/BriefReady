@@ -10,6 +10,7 @@ import {
 import { reviewCoverage, separateModifiers } from "./coverage.ts";
 import { ZodError } from "zod";
 export type Input = {
+  language?: import("shared").Language;
   source: Source;
   current?: Pick<Finding, "key" | "category" | "status" | "value" | "intent">[];
 };

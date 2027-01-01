@@ -1,6 +1,7 @@
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { z } from "zod";
 import { output } from "shared";
+import v2 from "../../BriefReady_v2.0_Master_Prompt.json" with { type: "json" };
 import spec from "../../BriefReady_Codex_Master_Prompt.json" with { type: "json" };
 import { Failure, type Provider } from "./provider.ts";
 
@@ -22,6 +23,7 @@ delete responseJsonSchema.$schema;
 
 const instructions = [
   ...spec.analysis_policy.system_prompt,
+  ...v2.geminiInstructions,
   "Return no more than 80 findings. Use null for occurrence unless the same quote repeats, then use its zero-based occurrence index.",
   "Use stable lowercase keys like site.pages, content.owner and deadline.launch. Keep one key for conflicting versions of the same decision. Reuse current keys for replacements.",
   "For a Confirmed decision copy the exact source phrase for value, preserving the original number spelling, pronouns, owner and action. Do not paraphrase quantities or add context from a previous message. Missing requires unknown intent, null value and null evidence. Confirmed requires required or excluded intent. Deliverables and features are builder work only.",
@@ -48,15 +50,28 @@ export function createGeminiProvider(
   return async (data, signal, correction) => {
     const response = await client.models.generateContent({
       model,
-      contents: JSON.stringify(data),
+      contents: JSON.stringify({ source: data.source, current: data.current }),
       config: {
         abortSignal: signal,
         systemInstruction:
           instructions +
+          "\nWrite labels, questions, risk advice and reasons in " +
+          (!data.language || data.language === "Auto"
+            ? "the language and script of the latest source"
+            : data.language === "Hinglish"
+              ? "Hinglish (Hindi mixed with English in Latin script)"
+              : data.language) +
+          ". Keep quoted values and evidence verbatim." +
           (data.source.kind === "request"
             ? "\nReview the initial request. Include relevant Missing decisions for unanswered scope, ownership, schedule and approval gaps that affect the estimate."
             : "\nCompare only this reply to current decisions. Explicit corrections replace the old value using its key. Add independent client commitments separately.") +
           (correction ? "\nCorrect validation failure: " + correction : "") +
+          (correction === "QUOTE"
+            ? ". Copy each evidence.quote character for character from source.text. Preserve capitalisation and punctuation. Do not concatenate phrases. Use null occurrence for a unique match."
+            : "") +
+          (correction === "CONTRACT"
+            ? ". Check status, intent and nullability. Every non-Missing item needs evidence from source.id. Each Unclear or Missing item requires a question."
+            : "") +
           (correction === "ACTION_EVIDENCE"
             ? ". Include an evidence-backed finding for the requested action and object. Use Unclear if uncertain."
             : ""),

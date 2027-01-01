@@ -107,7 +107,7 @@ const labels: [Label[], Label[]?, string[]?, string[]?][] = [
         "Home, Menu and Contact only",
       ],
     ],
-    ["deadline.launch"],
+    ["site.features", "deadline.launch", "content.owner", "approval.criteria"],
   ],
   [
     [
@@ -186,7 +186,7 @@ const labels: [Label[], Label[]?, string[]?, string[]?][] = [
       ["app.features", "feature", null, null, "What should the app do?"],
     ],
     [],
-    ["app.features", "deadline.launch", "style"],
+    ["app.features", "deadline.launch", "approval.criteria", "style"],
     ["pages"],
   ],
   [
@@ -201,7 +201,7 @@ const labels: [Label[], Label[]?, string[]?, string[]?][] = [
       ],
     ],
     [],
-    [],
+    ["site.features", "site.pages", "approval.criteria"],
     ["copy"],
   ],
   [

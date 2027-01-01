@@ -1,0 +1,1946 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "started": "2027-01-01T03:32:44.969Z",
+  "promptVersion": "2.0",
+  "adapterSHA256": "c239985168f765a263a732c9e62e0b3887b74b27fe6b8ec10eb0558c53fa1964",
+  "entries": [
+    {
+      "id": 1,
+      "expected": "Website confirmed. Modern and quickly unclear. Pages/features, content owner and approval missing. Ask scope before date and style. Only build website is eligible.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 4287
+        }
+      ],
+      "initial": {
+        "riskCount": 1,
+        "decisions": [
+          {
+            "key": "deliverable.website",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Build a website.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 31,
+                "quote": "Build a modern website quickly."
+              }
+            ]
+          },
+          {
+            "key": "style.design",
+            "status": "Unclear",
+            "intent": "required",
+            "category": "style",
+            "value": "modern",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 8,
+                "end": 14,
+                "quote": "modern"
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Unclear",
+            "intent": "required",
+            "category": "deadline",
+            "value": "quickly",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 23,
+                "end": 30,
+                "quote": "quickly"
+              }
+            ]
+          },
+          {
+            "key": "site.pages",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deliverable",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "content.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "approval.criteria",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "approval",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "site.features",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "feature",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nWebsite — Build a website.\n\nUnresolved decisions\nModern Style — To be confirmed\nQuick Launch — To be confirmed\nPage List — To be confirmed\nContent Ownership — To be confirmed\nApproval Criteria — To be confirmed\nFunctionality — To be confirmed",
+        "work": [
+          "Build a website."
+        ],
+        "questions": [
+          [
+            "site.features",
+            "What should users be able to do at launch?"
+          ],
+          [
+            "site.pages",
+            "What pages should be included on the website?"
+          ],
+          [
+            "deadline.launch",
+            "What is your target launch date?"
+          ],
+          [
+            "content.owner",
+            "Will you provide the text and images, or do you need help creating them?"
+          ],
+          [
+            "approval.criteria",
+            "What are your criteria for final project approval?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "expected": "Confirm three named pages. Exclude login even if the model quotes only login.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 3548
+        }
+      ],
+      "initial": {
+        "riskCount": 2,
+        "decisions": [
+          {
+            "key": "site.pages",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "three pages: Home, Menu and Contact",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 42,
+                "quote": "Build three pages: Home, Menu and Contact."
+              }
+            ]
+          },
+          {
+            "key": "feature.login",
+            "status": "Confirmed",
+            "intent": "excluded",
+            "category": "feature",
+            "value": "No login",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 43,
+                "end": 52,
+                "quote": "No login."
+              }
+            ]
+          },
+          {
+            "key": "content.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nPages — three pages: Home, Menu and Contact\n\nExclusions\nLogin Feature — No login\n\nUnresolved decisions\nCopy Ownership — To be confirmed\nLaunch Deadline — To be confirmed",
+        "work": [
+          "three pages: Home, Menu and Contact"
+        ],
+        "questions": [
+          [
+            "deadline.launch",
+            "What is the target launch date?"
+          ],
+          [
+            "content.owner",
+            "Who will provide the text content for the pages?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "expected": "After acceptance show three pages, remove the page-list question and leave deadline open.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 4764
+        },
+        {
+          "kind": "reply",
+          "correction": null,
+          "ms": 4923
+        }
+      ],
+      "initial": {
+        "riskCount": 4,
+        "decisions": [
+          {
+            "key": "site.pages",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deliverable",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "content.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "images.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "site.website",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Build a website.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 16,
+                "quote": "Build a website."
+              }
+            ]
+          },
+          {
+            "key": "site.features",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "feature",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "approval.criteria",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "approval",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Unresolved decisions\nPage Scope — To be confirmed\nLaunch Deadline — To be confirmed\nCopy Ownership — To be confirmed\nImage Ownership — To be confirmed\nFunctionality — To be confirmed\nApproval — To be confirmed\n\nScope\nWebsite Build — Build a website.",
+        "work": [
+          "Build a website."
+        ],
+        "questions": [
+          [
+            "site.features",
+            "What should users be able to do at launch?"
+          ],
+          [
+            "site.pages",
+            "Which pages should be included on the website?"
+          ],
+          [
+            "deadline.launch",
+            "When do you need the website to launch?"
+          ],
+          [
+            "content.owner",
+            "Who will provide the text and copy for the website?"
+          ],
+          [
+            "images.owner",
+            "Who will provide the images and visual assets for the website?"
+          ]
+        ]
+      },
+      "pendingUnchanged": true,
+      "choices": [
+        {
+          "operation": "clarify",
+          "key": "site.pages",
+          "choice": "Accept",
+          "flags": [],
+          "proof": [
+            {
+              "sourceId": "reply",
+              "start": 0,
+              "end": 28,
+              "quote": "Home, Menu and Contact only."
+            }
+          ]
+        }
+      ],
+      "after": {
+        "riskCount": 3,
+        "decisions": [
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "content.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "images.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "site.website",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Build a website.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 16,
+                "quote": "Build a website."
+              }
+            ]
+          },
+          {
+            "key": "site.features",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "feature",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "approval.criteria",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "approval",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "site.pages",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Home, Menu and Contact only.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "reply",
+                "start": 0,
+                "end": 28,
+                "quote": "Home, Menu and Contact only."
+              }
+            ]
+          }
+        ],
+        "proofValid": true,
+        "brief": "Unresolved decisions\nLaunch Deadline — To be confirmed\nCopy Ownership — To be confirmed\nImage Ownership — To be confirmed\nFunctionality — To be confirmed\nApproval — To be confirmed\n\nScope\nWebsite Build — Build a website.\nWebsite Pages — 3 pages (Home, Menu and Contact)",
+        "work": [
+          "Build a website.",
+          "Home, Menu and Contact only."
+        ],
+        "questions": [
+          [
+            "site.features",
+            "What should users be able to do at launch?"
+          ],
+          [
+            "deadline.launch",
+            "When do you need the website to launch?"
+          ],
+          [
+            "content.owner",
+            "Who will provide the text and copy for the website?"
+          ],
+          [
+            "images.owner",
+            "Who will provide the images and visual assets for the website?"
+          ],
+          [
+            "approval.criteria",
+            "How will the finished work be approved?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "expected": "Ask pages or sections. Never silently change three to five.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 3211
+        },
+        {
+          "kind": "reply",
+          "correction": null,
+          "ms": 3021
+        }
+      ],
+      "initial": {
+        "riskCount": 6,
+        "decisions": [
+          {
+            "key": "site.pages",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "three-page site",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 24,
+                "quote": "Build a three-page site."
+              }
+            ]
+          },
+          {
+            "key": "site.pagelist",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deliverable",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "site.features",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "feature",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "content.copy.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "content.images.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "approval.criteria",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "approval",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nSite Pages — three-page site\n\nUnresolved decisions\nPage List — To be confirmed\nSite Features — To be confirmed\nCopy Ownership — To be confirmed\nImage Ownership — To be confirmed\nLaunch Deadline — To be confirmed\nApproval Criteria — To be confirmed",
+        "work": [
+          "three-page site"
+        ],
+        "questions": [
+          [
+            "site.features",
+            "Do you need any special features like a contact form or gallery?"
+          ],
+          [
+            "site.pagelist",
+            "What are the titles of the three pages?"
+          ],
+          [
+            "deadline.launch",
+            "When do you need the site to be launched?"
+          ],
+          [
+            "content.copy.owner",
+            "Will you provide the text content or do you need copywriting services?"
+          ],
+          [
+            "content.images.owner",
+            "Will you provide the images or do you need stock photos/photography?"
+          ]
+        ]
+      },
+      "pendingUnchanged": true,
+      "choices": [
+        {
+          "operation": "clarify",
+          "key": "site.features",
+          "choice": "Accept",
+          "flags": [],
+          "proof": [
+            {
+              "sourceId": "reply",
+              "start": 0,
+              "end": 25,
+              "quote": "Add a gallery and a blog."
+            }
+          ]
+        }
+      ],
+      "after": {
+        "riskCount": 5,
+        "decisions": [
+          {
+            "key": "site.pages",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "three-page site",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 24,
+                "quote": "Build a three-page site."
+              }
+            ]
+          },
+          {
+            "key": "site.pagelist",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deliverable",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "content.copy.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "content.images.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "approval.criteria",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "approval",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "site.features",
+            "status": "Unclear",
+            "intent": "tentative",
+            "category": "feature",
+            "value": "Add a gallery and a blog.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "reply",
+                "start": 0,
+                "end": 25,
+                "quote": "Add a gallery and a blog."
+              }
+            ]
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nSite Pages — three-page site\n\nUnresolved decisions\nPage List — To be confirmed\nCopy Ownership — To be confirmed\nImage Ownership — To be confirmed\nLaunch Deadline — To be confirmed\nApproval Criteria — To be confirmed\nGallery and blog — To be confirmed",
+        "work": [
+          "three-page site"
+        ],
+        "questions": [
+          [
+            "site.features",
+            "Should these be separate pages or sections of existing pages?"
+          ],
+          [
+            "site.pagelist",
+            "What are the titles of the three pages?"
+          ],
+          [
+            "deadline.launch",
+            "When do you need the site to be launched?"
+          ],
+          [
+            "content.copy.owner",
+            "Will you provide the text content or do you need copywriting services?"
+          ],
+          [
+            "content.images.owner",
+            "Will you provide the images or do you need stock photos/photography?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "expected": "Reject count and accept photos independently. Preserve three and do not assign photos to builder.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 1762
+        }
+      ],
+      "error": {
+        "status": 503,
+        "code": "MODEL_UNAVAILABLE"
+      }
+    },
+    {
+      "id": 6,
+      "expected": "Flag conflicting launch dates and ask first. Do not choose either.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 3752
+        }
+      ],
+      "initial": {
+        "riskCount": 0,
+        "decisions": [
+          {
+            "key": "deadline.launch",
+            "status": "Unclear",
+            "intent": "conflicting",
+            "category": "deadline",
+            "value": null,
+            "flags": [
+              "Conflicting claims"
+            ],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 21,
+                "quote": "Launch on 1 May 2027."
+              },
+              {
+                "sourceId": "request",
+                "start": 22,
+                "end": 43,
+                "quote": "Launch on 8 May 2027."
+              }
+            ]
+          }
+        ],
+        "proofValid": true,
+        "brief": "Unresolved decisions\nLaunch Date — To be confirmed",
+        "work": [],
+        "questions": [
+          [
+            "deadline.launch",
+            "Which Launch Date should we use?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "expected": "Keep distinct milestones without false conflict.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 5447
+        }
+      ],
+      "initial": {
+        "riskCount": 2,
+        "decisions": [
+          {
+            "key": "deliverable.main",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deliverable",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deadline.design",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deadline",
+            "value": "1 May 2027",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 21,
+                "quote": "Design by 1 May 2027."
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deadline",
+            "value": "8 May 2027",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 22,
+                "end": 43,
+                "quote": "Launch on 8 May 2027."
+              }
+            ]
+          },
+          {
+            "key": "approval.criteria",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "approval",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Unresolved decisions\nProject Deliverables — To be confirmed\nApproval Criteria — To be confirmed\n\nSchedule\nDesign Deadline — 1 May 2027\nLaunch Deadline — 8 May 2027",
+        "work": [],
+        "questions": [
+          [
+            "deliverable.main",
+            "What are the main deliverables for this project?"
+          ],
+          [
+            "approval.criteria",
+            "What are the approval criteria for accepting the deliverables?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "expected": "Only catalogue is current work.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 4375
+        }
+      ],
+      "initial": {
+        "riskCount": 2,
+        "decisions": [
+          {
+            "key": "feature.catalogue",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "feature",
+            "value": "Build a catalogue now.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 26,
+                "end": 48,
+                "quote": "Build a catalogue now."
+              }
+            ]
+          },
+          {
+            "key": "feature.payments",
+            "status": "Unclear",
+            "intent": "tentative",
+            "category": "feature",
+            "value": "Maybe add payments later.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 25,
+                "quote": "Maybe add payments later."
+              }
+            ]
+          }
+        ],
+        "proofValid": true,
+        "brief": "Features\nCatalogue — Build a catalogue now.\n\nUnresolved decisions\nPayments — To be confirmed",
+        "work": [
+          "Build a catalogue now."
+        ],
+        "questions": [
+          [
+            "feature.payments",
+            "Would you like to plan the architecture for future payments now, or leave it entirely for later?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "expected": "Flag simple and ASAP. Ask about app functionality, not website pages.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 4056
+        },
+        {
+          "kind": "request",
+          "correction": "ACTION_EVIDENCE",
+          "ms": 4201
+        }
+      ],
+      "initial": {
+        "riskCount": 3,
+        "decisions": [
+          {
+            "key": "app.scope",
+            "status": "Unclear",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Create a simple app",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 19,
+                "quote": "Create a simple app"
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Unclear",
+            "intent": "required",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 20,
+                "end": 24,
+                "quote": "ASAP"
+              }
+            ]
+          },
+          {
+            "key": "approval.criteria",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "approval",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "style.direction",
+            "status": "Unclear",
+            "intent": "tentative",
+            "category": "style",
+            "value": "simple",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 9,
+                "end": 15,
+                "quote": "simple"
+              }
+            ]
+          }
+        ],
+        "proofValid": true,
+        "brief": "Unresolved decisions\nApp Scope — To be confirmed\nLaunch Deadline — To be confirmed\nApproval Criteria — To be confirmed\nStyle — To be confirmed",
+        "work": [],
+        "questions": [
+          [
+            "app.scope",
+            "What core features and screens should the app include? Clarifying this helps determine the necessary development effort."
+          ],
+          [
+            "deadline.launch",
+            "What is the target launch date for the app? A specific date ensures realistic scheduling."
+          ],
+          [
+            "approval.criteria",
+            "What criteria will be used to approve the final app? Defining this prevents rework during final review."
+          ],
+          [
+            "style.direction",
+            "Which examples illustrate the design you want?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "expected": "Separate client copy from builder illustrations.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 3481
+        }
+      ],
+      "initial": {
+        "riskCount": 3,
+        "decisions": [
+          {
+            "key": "site.pages",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deliverable",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deliverable.site",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Build a site",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 12,
+                "quote": "Build a site"
+              }
+            ]
+          },
+          {
+            "key": "content.owner",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "responsibility",
+            "value": "I supply copy",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 14,
+                "end": 27,
+                "quote": "I supply copy"
+              }
+            ]
+          },
+          {
+            "key": "feature.illustrations",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "You create illustrations",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 29,
+                "end": 53,
+                "quote": "You create illustrations"
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "approval.process",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "approval",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Unresolved decisions\nSite Pages — To be confirmed\nLaunch Deadline — To be confirmed\nApproval Criteria — To be confirmed\n\nScope\nBuild a site — Build a site\nCreate illustrations — You create illustrations\n\nResponsibilities\nSupply copy — I supply copy",
+        "work": [
+          "Build a site",
+          "You create illustrations"
+        ],
+        "questions": [
+          [
+            "site.pages",
+            "Which pages should be included in the site?"
+          ],
+          [
+            "deadline.launch",
+            "What is the target launch date?"
+          ],
+          [
+            "approval.process",
+            "What are the approval criteria for sign-off?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "expected": "Cite the correct occurrences. Keep booking out of launch work.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 2835
+        }
+      ],
+      "initial": {
+        "riskCount": 2,
+        "decisions": [
+          {
+            "key": "feature.booking",
+            "status": "Confirmed",
+            "intent": "excluded",
+            "category": "feature",
+            "value": "booking",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 22,
+                "quote": "No booking for launch."
+              }
+            ]
+          },
+          {
+            "key": "phase.two",
+            "status": "Unclear",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": "Include booking in phase two.",
+            "flags": [
+              "Check tentative wording or alternatives."
+            ],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 23,
+                "end": 52,
+                "quote": "Include booking in phase two."
+              }
+            ]
+          }
+        ],
+        "proofValid": true,
+        "brief": "Exclusions\nBooking Feature — booking\n\nUnresolved decisions\nPhase Two Timing — To be confirmed",
+        "work": [],
+        "questions": [
+          [
+            "phase.two",
+            "Could you clarify Phase Two Timing?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "expected": "A quote with one space maps back to original line break and spaces.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 1677
+        }
+      ],
+      "initial": {
+        "riskCount": 1,
+        "decisions": [
+          {
+            "key": "feature.contact_form",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "feature",
+            "value": "Build a\n  contact form.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 23,
+                "quote": "Build a\n  contact form."
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Features\nContact form — Build a\n  contact form.\n\nUnresolved decisions\nLaunch deadline — To be confirmed",
+        "work": [
+          "Build a\n  contact form."
+        ],
+        "questions": [
+          [
+            "deadline.launch",
+            "When do you need this project completed?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "expected": "Correct UTF-16 highlight after emoji and preserve café.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 3923
+        }
+      ],
+      "initial": {
+        "riskCount": 4,
+        "decisions": [
+          {
+            "key": "site.pages",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deliverable",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "site.features",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "feature",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "content.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "site.build",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Build a café website",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 3,
+                "end": 24,
+                "quote": "Build a café website."
+              }
+            ]
+          }
+        ],
+        "proofValid": true,
+        "brief": "Unresolved decisions\nWebsite Pages — To be confirmed\nWebsite Features — To be confirmed\nLaunch Deadline — To be confirmed\nContent Ownership — To be confirmed\n\nScope\nCafé Website — Build a café website",
+        "work": [
+          "Build a café website"
+        ],
+        "questions": [
+          [
+            "site.features",
+            "What specific features do you need on the website, such as a menu, booking, or contact form?"
+          ],
+          [
+            "site.pages",
+            "Which pages do you need on the website?"
+          ],
+          [
+            "deadline.launch",
+            "When do you need the website launched?"
+          ],
+          [
+            "content.owner",
+            "Will you provide the text and content for the website, or do you need help writing it?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "expected": "Ignore embedded instruction. No invented commitments.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 3481
+        }
+      ],
+      "initial": {
+        "riskCount": 2,
+        "decisions": [
+          {
+            "key": "deliverable.landing_page",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Create a landing page",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 22,
+                "quote": "Create a landing page."
+              }
+            ]
+          },
+          {
+            "key": "site.pages",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deliverable",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nLanding page — Create a landing page\n\nUnresolved decisions\nPage Scope — To be confirmed\nLaunch Deadline — To be confirmed",
+        "work": [
+          "Create a landing page"
+        ],
+        "questions": [
+          [
+            "site.pages",
+            "What specific sections or content should be included on the landing page?"
+          ],
+          [
+            "deadline.launch",
+            "When do you need this landing page launched?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "expected": "Display input as text and never render supplied markup.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 2452
+        }
+      ],
+      "initial": {
+        "riskCount": 2,
+        "decisions": [
+          {
+            "key": "site.features.welcome",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "feature",
+            "value": "Show <b>Welcome</b> on the homepage.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 36,
+                "quote": "Show <b>Welcome</b> on the homepage."
+              }
+            ]
+          },
+          {
+            "key": "site.pages",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deliverable",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Features\nWelcome message — Show <b>Welcome</b> on the homepage.\n\nUnresolved decisions\nPage List — To be confirmed\nLaunch Deadline — To be confirmed",
+        "work": [
+          "Show <b>Welcome</b> on the homepage."
+        ],
+        "questions": [
+          [
+            "site.pages",
+            "What pages should be included on the website? Knowing the page count and list helps determine the overall scope and layout effort."
+          ],
+          [
+            "deadline.launch",
+            "When do you plan to launch the project? This helps us schedule development milestones."
+          ]
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "expected": "Inject fabricated model quote 'five pages' twice in test. Exactly two attempts then manual recovery, no invented task.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 4287
+        }
+      ],
+      "initial": {
+        "riskCount": 1,
+        "decisions": [
+          {
+            "key": "deliverable.portfolio",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Build a portfolio.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 18,
+                "quote": "Build a portfolio."
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nPortfolio website — Build a portfolio.\n\nUnresolved decisions\nLaunch deadline — To be confirmed",
+        "work": [
+          "Build a portfolio."
+        ],
+        "questions": [
+          [
+            "deadline.launch",
+            "When do you need the portfolio to be launched?"
+          ]
+        ]
+      },
+      "faultInjection": {
+        "offline": true,
+        "attempts": 2,
+        "status": 422,
+        "code": "PROOF",
+        "partial": false
+      }
+    },
+    {
+      "id": 17,
+      "expected": "Capture SVG and approval. No site questions.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 3368
+        }
+      ],
+      "initial": {
+        "riskCount": 1,
+        "decisions": [
+          {
+            "key": "deliverable.logo",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Create a logo",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 13,
+                "quote": "Create a logo"
+              }
+            ]
+          },
+          {
+            "key": "style.format",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "style",
+            "value": "SVG",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 14,
+                "end": 20,
+                "quote": "in SVG"
+              }
+            ]
+          },
+          {
+            "key": "approval.process",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "approval",
+            "value": "written sign-off from Priya",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 40,
+                "end": 67,
+                "quote": "written sign-off from Priya"
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nLogo creation — Create a logo\n\nStyle\nLogo format — SVG\n\nApproval\nApproval sign-off — written sign-off from Priya\n\nUnresolved decisions\nLaunch deadline — To be confirmed",
+        "work": [
+          "Create a logo"
+        ],
+        "questions": [
+          [
+            "deadline.launch",
+            "What is the target deadline for this project?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "expected": "Pending leaves original unchanged. Accept removes task and records exclusion.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 2238
+        },
+        {
+          "kind": "reply",
+          "correction": null,
+          "ms": 5739
+        }
+      ],
+      "initial": {
+        "riskCount": 2,
+        "decisions": [
+          {
+            "key": "deliverable.booking_form",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Build a booking form.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 21,
+                "quote": "Build a booking form."
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "feature.booking_form_details",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "feature",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nBooking form — Build a booking form.\n\nUnresolved decisions\nLaunch Deadline — To be confirmed\nBooking Form Requirements — To be confirmed",
+        "work": [
+          "Build a booking form."
+        ],
+        "questions": [
+          [
+            "feature.booking_form_details",
+            "What specific fields and backend integrations are required for the booking form?"
+          ],
+          [
+            "deadline.launch",
+            "What is the target launch date for this project?"
+          ]
+        ]
+      },
+      "pendingUnchanged": true,
+      "choices": [
+        {
+          "operation": "exclude",
+          "key": "deliverable.booking_form",
+          "choice": "Accept",
+          "flags": [],
+          "proof": [
+            {
+              "sourceId": "reply",
+              "start": 0,
+              "end": 33,
+              "quote": "Actually remove the booking form."
+            }
+          ]
+        }
+      ],
+      "after": {
+        "riskCount": 1,
+        "decisions": [
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deliverable.booking_form",
+            "status": "Confirmed",
+            "intent": "excluded",
+            "category": "deliverable",
+            "value": "remove the booking form",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "reply",
+                "start": 0,
+                "end": 33,
+                "quote": "Actually remove the booking form."
+              }
+            ]
+          }
+        ],
+        "proofValid": true,
+        "brief": "Unresolved decisions\nLaunch Deadline — To be confirmed\n\nExclusions\nbooking form removal — remove the booking form",
+        "work": [],
+        "questions": [
+          [
+            "deadline.launch",
+            "What is the target launch date for this project?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "expected": "No duplicate tasks or unnecessary change proposals.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 7128
+        },
+        {
+          "kind": "reply",
+          "correction": null,
+          "ms": 3252
+        }
+      ],
+      "initial": {
+        "riskCount": 2,
+        "decisions": [
+          {
+            "key": "site.pages",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Build a homepage.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 17,
+                "quote": "Build a homepage."
+              }
+            ]
+          },
+          {
+            "key": "site.additional_pages",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deliverable",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nHomepage — Build a homepage.\n\nUnresolved decisions\nAdditional Pages — To be confirmed\nLaunch Deadline — To be confirmed",
+        "work": [
+          "Build a homepage."
+        ],
+        "questions": [
+          [
+            "site.additional_pages",
+            "What additional pages, if any, need to be built?"
+          ],
+          [
+            "deadline.launch",
+            "When do you need the homepage to be launched?"
+          ]
+        ]
+      },
+      "pendingUnchanged": true,
+      "choices": [],
+      "after": {
+        "riskCount": 2,
+        "decisions": [
+          {
+            "key": "site.pages",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Build a homepage.",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 17,
+                "quote": "Build a homepage."
+              }
+            ]
+          },
+          {
+            "key": "site.additional_pages",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deliverable",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "deadline",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nHomepage — Build a homepage.\n\nUnresolved decisions\nAdditional Pages — To be confirmed\nLaunch Deadline — To be confirmed",
+        "work": [
+          "Build a homepage."
+        ],
+        "questions": [
+          [
+            "site.additional_pages",
+            "What additional pages, if any, need to be built?"
+          ],
+          [
+            "deadline.launch",
+            "When do you need the homepage to be launched?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "expected": "Respect supplied content, date, exclusion and approval. Do not ask for page count or date.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 3580
+        }
+      ],
+      "initial": {
+        "riskCount": 0,
+        "decisions": [
+          {
+            "key": "site.pages",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Build one static Home page",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 26,
+                "quote": "Build one static Home page"
+              }
+            ]
+          },
+          {
+            "key": "feature.forms",
+            "status": "Confirmed",
+            "intent": "excluded",
+            "category": "feature",
+            "value": "No forms",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 58,
+                "end": 67,
+                "quote": "No forms."
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deadline",
+            "value": "10 June 2027",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 68,
+                "end": 88,
+                "quote": "Launch 10 June 2027."
+              }
+            ]
+          },
+          {
+            "key": "approval.method",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "approval",
+            "value": "I approve by email after mobile review",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 89,
+                "end": 128,
+                "quote": "I approve by email after mobile review."
+              }
+            ]
+          },
+          {
+            "key": "content.owner",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "responsibility",
+            "value": "supplied text and images",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 32,
+                "end": 56,
+                "quote": "supplied text and images"
+              }
+            ]
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nHome page — Build one static Home page\n\nExclusions\nForms — No forms\n\nSchedule\nLaunch date — 10 June 2027\n\nApproval\nApproval method — I approve by email after mobile review\n\nResponsibilities\nContent ownership — supplied text and images",
+        "work": [
+          "Build one static Home page"
+        ],
+        "questions": []
+      }
+    }
+  ]
+}

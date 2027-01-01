@@ -38,3 +38,11 @@ Only supported active required builder features and deliverables enter the check
 Gemini 3.8 Flash is a configurable starting point for structured output. No empirical recommendation is available. Before choosing a deployment model, compare at least two supported IDs against the same 20 redacted inputs, recording semantic omissions, schema and quote failures, tokens, latency, actual cost and applicable data controls. A live Chrome test passed with the local gemini-3.5-flash-lite override. Broader model comparison remains pending.
 
 
+
+## Version 2.0
+
+Both analysis routes accept an optional language enum. The Gemini adapter reads the v1 system policy and v2 instructions. It requests optional per-decision risk advice in the same structured response. The existing validation and evidence pipeline applies before display. A verified quote establishes the underlying decision only. Consequences and mitigations are suggestions. Advice cannot create tasks, set priorities or change the score.
+
+shared/src/review.ts calculates the six weighted means on demand. Confirmed and verified decisions earn full credit, unclear ones half. Missing, unassessed, conflicting and flagged decisions earn zero. Scope impact uses the compared decisions, operation, category and complexity indicators. Ratings describe possible effort without estimating prices or dates.
+
+client/src/Insights.tsx shows the breakdown, risk evidence and export preview. client/src/documents.ts loads pdfmake or docx on demand, using the same groups, lines, tasks and questions as plain text. Local Noto fonts support Devanagari in PDF. Word uses the reader's installed fonts. Downloads use temporary blob URLs. No document endpoint or persistent export cache is needed. Optional language and risk fields keep old drafts readable.

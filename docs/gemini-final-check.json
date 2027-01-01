@@ -1,0 +1,219 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "started": "2027-01-01T03:17:47.389Z",
+  "promptVersion": "1.0",
+  "adapterSHA256": "eea44fe57d0c89ca685f3a67f127e4fa752f9c0e7ab206ce5a2f477e39f1492d",
+  "entries": [
+    {
+      "id": 6,
+      "expected": "Flag conflicting launch dates and ask first. Do not choose either.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 1922
+        }
+      ],
+      "initial": {
+        "decisions": [
+          {
+            "key": "deadline.launch",
+            "status": "Unclear",
+            "intent": "conflicting",
+            "category": "deadline",
+            "value": null,
+            "flags": [
+              "Conflicting claims"
+            ],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 21,
+                "quote": "Launch on 1 May 2027."
+              },
+              {
+                "sourceId": "request",
+                "start": 22,
+                "end": 43,
+                "quote": "Launch on 8 May 2027."
+              }
+            ]
+          },
+          {
+            "key": "content.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "images.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Unresolved decisions\nLaunch Date — To be confirmed\nCopywriting Ownership — To be confirmed\nImage Ownership — To be confirmed",
+        "work": [],
+        "questions": [
+          [
+            "deadline.launch",
+            "Which Launch Date Alternative should we use?"
+          ],
+          [
+            "content.owner",
+            "Who will provide the text content? This affects content readiness and planning."
+          ],
+          [
+            "images.owner",
+            "Who will provide the images? This affects visual asset preparation."
+          ]
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "expected": "Flag simple and ASAP. Ask about app functionality, not website pages.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 2130
+        }
+      ],
+      "initial": {
+        "decisions": [
+          {
+            "key": "deliverable.app",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Create an app",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 19,
+                "quote": "Create a simple app"
+              }
+            ]
+          },
+          {
+            "key": "style.app",
+            "status": "Unclear",
+            "intent": "required",
+            "category": "style",
+            "value": "simple",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 9,
+                "end": 15,
+                "quote": "simple"
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Unclear",
+            "intent": "required",
+            "category": "deadline",
+            "value": "ASAP",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 20,
+                "end": 24,
+                "quote": "ASAP"
+              }
+            ]
+          },
+          {
+            "key": "app.features",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "feature",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "content.owner",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "responsibility",
+            "value": null,
+            "flags": [],
+            "spans": []
+          },
+          {
+            "key": "approval.criteria",
+            "status": "Missing",
+            "intent": "unknown",
+            "category": "approval",
+            "value": null,
+            "flags": [],
+            "spans": []
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nApp — Create an app\n\nUnresolved decisions\nApp style — To be confirmed\nLaunch deadline — To be confirmed\nApp functionality — To be confirmed\nContent ownership — To be confirmed\nApproval criteria — To be confirmed",
+        "work": [
+          "Create an app"
+        ],
+        "questions": [
+          [
+            "app.features",
+            "What core features and functionality should the app include?"
+          ],
+          [
+            "deadline.launch",
+            "What is your target launch date instead of ASAP?"
+          ],
+          [
+            "content.owner",
+            "Will you provide the text and content, or do you need help creating it?"
+          ],
+          [
+            "approval.criteria",
+            "What criteria will be used to approve the final app?"
+          ],
+          [
+            "style.app",
+            "What specific design or functional simplicity do you require for the app?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "expected": "Respect supplied content, date, exclusion and approval. Do not ask for page count or date.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 1814
+        },
+        {
+          "kind": "request",
+          "correction": "QUOTE",
+          "ms": 1566
+        }
+      ],
+      "error": {
+        "status": 422,
+        "code": "PROOF"
+      }
+    }
+  ]
+}

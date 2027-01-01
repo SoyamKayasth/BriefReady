@@ -1,3 +1,4 @@
+export { assess, scopeImpact } from "./review.ts";
 import { z } from "zod";
 export const categories = [
   "goal",
@@ -19,7 +20,21 @@ export const source = z.discriminatedUnion("kind", [
   reply.extend({ kind: z.literal("reply") }),
 ]);
 export type Source = z.infer<typeof source>;
+export const language = z.enum([
+  "Auto",
+  "English",
+  "Hindi",
+  "Marathi",
+  "Hinglish",
+]);
+export type Language = z.infer<typeof language>;
+export const riskAdvice = z.strictObject({
+  severity: z.enum(["High", "Medium", "Low"]),
+  consequence: str(400),
+  mitigation: str(400),
+});
 export const candidate = z.strictObject({
+  risk: riskAdvice.nullable().optional(),
   key: z
     .string()
     .min(1)
@@ -102,11 +117,11 @@ function contextClause(s: Source, a: Span) {
   const before =
     s.text
       .slice(0, a.start)
-      .split(/[.!?;]/)
+      .split(/[.!?;।]/)
       .pop() || "";
-  const after = /[.!?;]\s*$/.test(a.quote)
+  const after = /[.!?;।]\s*$/.test(a.quote)
     ? ""
-    : s.text.slice(a.end).split(/[.!?;]/)[0];
+    : s.text.slice(a.end).split(/[.!?;।]/)[0];
   const context = before + a.quote + after;
   return (
     context.split(/,\s*(?:but|and)\s+/i).find((x) => x.includes(a.quote)) ||
@@ -159,10 +174,11 @@ export function verify(
     };
     const clause = contextClause(s, a);
     const negative =
-      /\b(no|not|never|without|don’t|won’t|isn’t|can’t|can\x27t|exclude\w*|remove\w*|omit\w*|don't|won't|skip|avoid|isn't|cannot|cancel)\b/i;
+      /(?:नहीं|नही|नको|नाही|बिना|वगळा|हटाओ|मत करो)|\b(nahi+n?|nahin|nako|mat karo|hatao|no|not|never|without|don’t|won’t|isn’t|can’t|can\x27t|exclude\w*|remove\w*|omit\w*|don't|won't|skip|avoid|isn't|cannot|cancel)\b/i;
     const vague =
-      /\b(maybe|might|could|perhaps|later|future|optional|if|unless|or|phase (?:two|[2-9])|possibly|eventually|consider|would like to explore)\b/i;
-    const soft = /\b(modern|simple|quick\w*|asap|soon|fast|tbd)\b/i;
+      /(?:शायद|कदाचित|अगर|यदि|नंतर|बाद में|भविष्यात|वैकल्पिक)|\b(shayad|agar|baad mein|baad me|later|maybe|might|could|perhaps|later|future|optional|if|unless|or|phase (?:two|[2-9])|possibly|eventually|consider|would like to explore)\b/i;
+    const soft =
+      /(?:जल्द|लवकर|तुरंत|आधुनिक|साधी|सोपे)|\b(jaldi|jald|modern|simple|quick\w*|asap|soon|fast|tbd)\b/i;
     const v = c.value || "";
     if (c.status === "Confirmed") {
       if (
@@ -177,7 +193,7 @@ export function verify(
       )
         f.flags.push("Check tentative wording or alternatives.");
       const words = (t: string): string[] =>
-        t.toLowerCase().match(/\p{L}+|\d+/gu) || [];
+        t.toLowerCase().match(/[\p{L}\p{M}]+|\p{N}+/gu) || [];
       const proof = words(a.quote);
       const substantive = words(v).filter(
         (w) =>
@@ -208,12 +224,12 @@ export function verify(
       )
         f.flags.push("Check the client’s responsibility.");
       const quantities =
-        /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b/gi;
+        /[०-९]+|(?<![\p{L}\p{M}])(?:एक|दो|दोन|तीन|चार|पाँच|पांच|पाच|छह|सहा|सात|आठ|नऊ|नौ|दहा|दस)(?![\p{L}\p{M}])|\b(?:\d+|ek|teen|paanch|one|two|three|four|five|six|seven|eight|nine|ten)\b/giu;
       const numbers = (t: string) =>
         t.match(quantities)?.join(" ").toLowerCase() || "";
       if (
         numbers(v) !== numbers(a.quote) ||
-        (!numbers(v) && numbers(clause) && /\bpages?\b/i.test(v))
+        (!numbers(v) && numbers(clause) && /\bpages?\b|पेज|पाने|पृष्ठ/i.test(v))
       )
         f.flags.push("Check the quantity against the complete wording.");
       if (
@@ -225,6 +241,21 @@ export function verify(
         )
       )
         f.flags.push("Value or quantity needs stronger evidence.");
+      const owner = /(?:^|\s)(?:मैं|हम|मी|आम्ही|main|mai|hum)\s/iu;
+      if (
+        owner.test(clause) &&
+        !owner.test(v) &&
+        c.category === "responsibility"
+      )
+        f.flags.push("Preserve the named owner.");
+      if (
+        owner.test(clause) &&
+        /(?:भेज|दूंगा|दूँगी|देईन|पाठव|पुरव|dunga|dungi|bhej|provide|supply)/iu.test(
+          clause,
+        ) &&
+        ["feature", "deliverable"].includes(c.category)
+      )
+        f.flags.push("Check who owns this work.");
       if (
         /\b(i|we|client|my|our)\b/i.test(clause) &&
         c.category === "responsibility" &&
@@ -259,7 +290,16 @@ export function verify(
 export function reconcile(rows: Finding[]) {
   const out: Finding[] = [];
   for (const f of rows) {
-    const prev = out.find((x) => x.key === f.key);
+    const prev = out.find(
+      (x) =>
+        x.key === f.key ||
+        (x.category === "deadline" &&
+          f.category === "deadline" &&
+          x.intent === "conflicting" &&
+          f.intent === "conflicting" &&
+          f.key.replace(/\.(?:second|alternative|alternate|other|2)$/, "") ===
+            x.key.replace(/\.(?:second|alternative|alternate|other|2)$/, "")),
+    );
     if (!prev) {
       out.push(f);
       continue;
@@ -278,9 +318,10 @@ export function reconcile(rows: Finding[]) {
       continue;
     Object.assign(prev, {
       status: "Unclear",
+      risk: null,
       intent: "conflicting",
       value: null,
-      question: "Which " + f.label + " should we use?",
+      question: "Which " + prev.label + " should we use?",
       reason: "Different details affect the same decision.",
       flags: ["Conflicting claims"],
       spans: [...prev.spans, ...f.spans],
@@ -298,7 +339,9 @@ export const proposal = z.strictObject({
   after: finding,
   evidence: z.array(span),
   conflict: z.string(),
-  disposition: z.enum(["Accept", "Reject", "Leave open"]).nullable(),
+  disposition: z
+    .enum(["Accept", "Reject", "Leave open", "Keep out of scope", "Clarify"])
+    .nullable(),
 });
 export type Proposal = z.infer<typeof proposal>;
 export const pending = z.strictObject({
@@ -307,6 +350,7 @@ export const pending = z.strictObject({
 });
 export const baseDraft = z.strictObject({
   schemaVersion: z.literal(1),
+  language: language.optional(),
   revision: z.number().int().nonnegative(),
   sources: z.array(source).min(1),
   findings: z.array(finding),
@@ -526,6 +570,8 @@ export function prove(f: Finding, sources: Source[]) {
     return false;
   }
 }
+export const complexWork =
+  /payment|checkout|integration|authentication|login|sign[ -]?in|account|booking|reservation|database|\bapi\b|पेमेंट|भुगतान|लॉगिन|बुकिंग/i;
 export function compare(
   revision: number,
   current: Finding[],
@@ -560,13 +606,15 @@ export function compare(
       current.some(
         (f) => f.key === "site.pages" || /\bpages?\b/i.test(f.value || ""),
       ) &&
-      /\b(add|include)\b/i.test(clause) &&
-      !/\b(pages?|sections?)\b/i.test(clause) &&
+      /\b(add|include|jodo)\b|जोड़|जोडा|शामिल/i.test(clause) &&
+      !complexWork.test(clause) &&
+      !/\b(pages?|sections?)\b|पृष्ठ|पेज|पाने|विभाग/i.test(clause) &&
       row.intent !== "excluded" &&
       ["deliverable", "feature"].includes(row.category)
     ) {
       Object.assign(after, {
         status: "Unclear",
+        risk: null,
         intent: "tentative",
         question:
           "Should these be separate pages or sections of existing pages?",
@@ -614,7 +662,9 @@ export function apply(d: Base, s: Source, items: Proposal[]): Base {
     s.kind !== "reply"
   )
     throw Error("Choose each change or compare again after edits.");
-  const open = items.filter((p) => p.disposition === "Leave open");
+  const open = items.filter(
+    (p) => p.disposition === "Leave open" || p.disposition === "Clarify",
+  );
   const waiting = (revision: number) =>
     open.length
       ? {

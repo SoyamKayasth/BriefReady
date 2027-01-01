@@ -1,0 +1,114 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "started": "2027-01-01T03:18:22.550Z",
+  "promptVersion": "1.0",
+  "adapterSHA256": "d5602b7030bcb18e094db9965ad2abcd73a35271e30d79385f057ce468723c6c",
+  "entries": [
+    {
+      "id": 20,
+      "expected": "Respect supplied content, date, exclusion and approval. Do not ask for page count or date.",
+      "calls": [
+        {
+          "kind": "request",
+          "correction": null,
+          "ms": 1787
+        },
+        {
+          "kind": "request",
+          "correction": "QUOTE",
+          "ms": 1510
+        }
+      ],
+      "initial": {
+        "decisions": [
+          {
+            "key": "site.pages",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deliverable",
+            "value": "Build one static Home page",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 0,
+                "end": 26,
+                "quote": "Build one static Home page"
+              }
+            ]
+          },
+          {
+            "key": "site.features",
+            "status": "Confirmed",
+            "intent": "excluded",
+            "category": "feature",
+            "value": "No forms",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 58,
+                "end": 66,
+                "quote": "No forms"
+              }
+            ]
+          },
+          {
+            "key": "deadline.launch",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "deadline",
+            "value": "10 June 2027",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 75,
+                "end": 87,
+                "quote": "10 June 2027"
+              }
+            ]
+          },
+          {
+            "key": "approval.method",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "approval",
+            "value": "I approve by email after mobile review",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 89,
+                "end": 127,
+                "quote": "I approve by email after mobile review"
+              }
+            ]
+          },
+          {
+            "key": "content.supplied",
+            "status": "Confirmed",
+            "intent": "required",
+            "category": "constraint",
+            "value": "supplied text and images",
+            "flags": [],
+            "spans": [
+              {
+                "sourceId": "request",
+                "start": 32,
+                "end": 56,
+                "quote": "supplied text and images"
+              }
+            ]
+          }
+        ],
+        "proofValid": true,
+        "brief": "Scope\nHome Page — Build one static Home page\n\nExclusions\nNo forms — No forms\n\nSchedule\nLaunch Date — 10 June 2027\n\nApproval\nApproval Method — I approve by email after mobile review\n\nConstraints\nSupplied materials — supplied text and images",
+        "work": [
+          "Build one static Home page"
+        ],
+        "questions": []
+      }
+    }
+  ]
+}

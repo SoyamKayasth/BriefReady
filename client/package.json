@@ -7,14 +7,18 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@expo-google-fonts/noto-sans-devanagari": "^0.4.2",
+    "docx": "^9.24.0",
+    "lucide-react": "^0.545.0",
+    "pdfmake": "^0.2.23",
     "react": "^19",
     "react-dom": "^19",
-    "lucide-react": "^0.545.0",
     "shared": "*"
   },
   "devDependencies": {
-    "vite": "^7",
+    "@types/pdfmake": "^0.2.13",
     "@types/react": "^19",
-    "@types/react-dom": "^19"
+    "@types/react-dom": "^19",
+    "vite": "^7"
   }
 }

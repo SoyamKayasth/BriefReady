@@ -9,3 +9,5 @@ The live adapter targets Google Gemini through the official @google/genai SDK. S
 The lockfile records exact packages and licenses. React, React DOM, Vite, Express, Helmet, express-rate-limit, Zod, tsx and Vitest use MIT. Lucide React uses ISC with upstream icon notices. Google Gen AI JS, TypeScript and Playwright use Apache-2.0. The axe Playwright integration uses MPL-2.0. Preserve package notices on redistribution. No project license or publication rights have been assigned here.
 
 
+
+Version 2 adds pdfmake and docx for local file generation. Noto Sans Devanagari regular and bold are packaged via @expo-google-fonts/noto-sans-devanagari. See client/public/OFL-NotoSansDevanagari.txt for the SIL Open Font License. Browser tests use fflate to inspect Word documents. The readiness weights and impact rules are product heuristics. No empirical accuracy or project delivery guarantee is implied.

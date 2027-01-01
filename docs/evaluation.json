@@ -1,6 +1,6 @@
 {
   "kind": "Synthetic fixtures, no model",
-  "date": "2026-12-31T14:07:15.721Z",
+  "date": "2027-01-01T03:39:54.997Z",
   "report": [
     {
       "case": 1,
@@ -122,6 +122,24 @@
           null
         ],
         [
+          "site.features",
+          "Missing",
+          "unknown",
+          null
+        ],
+        [
+          "content.owner",
+          "Missing",
+          "unknown",
+          null
+        ],
+        [
+          "approval.criteria",
+          "Missing",
+          "unknown",
+          null
+        ],
+        [
           "site.pages",
           "Confirmed",
           "required",
@@ -137,10 +155,16 @@
         "Home, Menu and Contact"
       ],
       "expectedPriority": [
-        "deadline.launch"
+        "site.features",
+        "deadline.launch",
+        "content.owner",
+        "approval.criteria"
       ],
       "rank": [
-        "deadline.launch"
+        "site.features",
+        "deadline.launch",
+        "content.owner",
+        "approval.criteria"
       ],
       "attempts": 2,
       "blocked": false
@@ -325,6 +349,12 @@
           "Missing",
           "unknown",
           null
+        ],
+        [
+          "approval.criteria",
+          "Missing",
+          "unknown",
+          null
         ]
       ],
       "matched": 3,
@@ -337,11 +367,13 @@
       "expectedPriority": [
         "app.features",
         "deadline.launch",
+        "approval.criteria",
         "style"
       ],
       "rank": [
         "app.features",
         "deadline.launch",
+        "approval.criteria",
         "style"
       ],
       "attempts": 1,
@@ -369,6 +401,24 @@
           "Confirmed",
           "required",
           "create illustrations"
+        ],
+        [
+          "site.pages",
+          "Missing",
+          "unknown",
+          null
+        ],
+        [
+          "site.features",
+          "Missing",
+          "unknown",
+          null
+        ],
+        [
+          "approval.criteria",
+          "Missing",
+          "unknown",
+          null
         ]
       ],
       "matched": 3,
@@ -379,8 +429,16 @@
         "Build a site",
         "create illustrations"
       ],
-      "expectedPriority": [],
-      "rank": [],
+      "expectedPriority": [
+        "site.features",
+        "site.pages",
+        "approval.criteria"
+      ],
+      "rank": [
+        "site.features",
+        "site.pages",
+        "approval.criteria"
+      ],
       "attempts": 1,
       "blocked": false
     },

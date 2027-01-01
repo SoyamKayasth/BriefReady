@@ -19,6 +19,9 @@ import {
 } from "lucide-react";
 import {
   active,
+  assess,
+  language,
+  type Language,
   copies,
   groups,
   line,
@@ -33,9 +36,11 @@ import {
 import { Modal, Editor } from "./Editor";
 import "./style.css";
 import { load, store, discard } from "./storage";
+import { ReviewInsights, ExportMenu } from "./Insights";
 import { Replies } from "./Replies";
 const example = "Build a modern website quickly.";
 function App() {
+  const [locale, setLocale] = useState<Language>("Auto");
   const [text, setText] = useState(""),
     [draft, setDraft] = useReducer(
       (_: Base | null, next: Base | null) => next,
@@ -117,12 +122,13 @@ function App() {
     job.current = controller;
     setBusy(true);
     setMessage("");
-    const next = fresh(text);
+    const next = { ...fresh(text), language: locale };
     try {
       const response = await fetch(base + "/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          language: locale,
           revision: next.revision,
           request: { id: next.sources[0].id, text },
         }),
@@ -155,7 +161,8 @@ function App() {
   const d = draft || fresh(text),
     src = d.sources[sourceIndex] || d.sources[0],
     rows = active(d),
-    copy = copies(d);
+    copy = copies(d),
+    insights = assess(d);
   function change(p: Partial<Base>) {
     history.current = [...history.current.slice(-19), d];
     setDraft({ ...d, ...p, revision: d.revision + 1 });
@@ -168,7 +175,7 @@ function App() {
       return setMessage(
         "Enter between 1 and 10,000 characters, including some words.",
       );
-    setDraft(fresh(text));
+    setDraft({ ...fresh(text), language: locale });
     setMessage("");
   }
   function clear() {
@@ -374,7 +381,7 @@ function App() {
               <textarea
                 id="request"
                 readOnly={busy}
-                placeholder="Paste your client’s message here…"
+                placeholder="Paste a message in English, Hindi, Marathi or Hinglish…"
                 value={text}
                 onChange={(e) => {
                   setText(e.target.value);
@@ -382,7 +389,18 @@ function App() {
                 }}
               />
               <div className="bar">
-                <small>English only</small>
+                <label className="language">
+                  Review language
+                  <select
+                    value={locale}
+                    disabled={busy}
+                    onChange={(e) => setLocale(language.parse(e.target.value))}
+                  >
+                    {language.options.map((l) => (
+                      <option key={l}>{l}</option>
+                    ))}
+                  </select>
+                </label>
                 <small className={text.length > 10000 ? "bad" : ""}>
                   {text.length.toLocaleString("en-US")} / 10,000
                 </small>
@@ -468,8 +486,17 @@ function App() {
                 Preview
               </button>
               {copyButton("all")}
+              <ExportMenu draft={d} />
             </div>
           </div>
+          <button
+            className="readiness"
+            onClick={() => setTab("Readiness & risks")}
+          >
+            <strong>Brief readiness · {insights.score}/100</strong>
+            <progress aria-label="Readiness" value={insights.score} max="100" />
+            <span>{insights.risks.length} risks to review →</span>
+          </button>
           <div className="layout">
             <aside className="card">
               <h2>Client messages</h2>
@@ -524,7 +551,12 @@ function App() {
             </aside>
             <section className="card">
               <nav>
-                {["Findings", "Brief & checklist", "Questions"].map((t) => (
+                {[
+                  "Findings",
+                  "Brief & checklist",
+                  "Questions",
+                  "Readiness & risks",
+                ].map((t) => (
                   <button
                     aria-pressed={tab === t}
                     key={t}
@@ -534,7 +566,9 @@ function App() {
                   </button>
                 ))}
               </nav>
-              {tab === "Findings" ? (
+              {tab === "Readiness & risks" ? (
+                <ReviewInsights data={insights} show={show} />
+              ) : tab === "Findings" ? (
                 <>
                   <div className="actions">
                     {["All", "Confirmed", "Unclear", "Missing", "Excluded"].map(

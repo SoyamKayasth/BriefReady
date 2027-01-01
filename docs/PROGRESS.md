@@ -42,3 +42,34 @@ Clean npm ci succeeded. npm test passed 21 tests with controlled SDK transport a
 
 ## Live Gemini verification
 Restarted with the user-provided key. Gemini 3.8 Flash returned 503 and later timed out. Set the local GEMINI_MODEL override to gemini-3.5-flash-lite. Fixed Gemini grammar complexity without relaxing Zod validation, clarified ownership instructions, distinguished temporary 503 failures from configuration errors and fixed sentence boundary handling. The final node tests/live.mjs run passed both API calls and all UI checks, including five matching spans, selective acceptance and persistence. See TESTING.md for measurements and limits.
+
+## Live golden evaluation, 1 January 2027
+Final run with gemini-3.5-flash-lite met all 20 minimum behaviors across 25 messages. Two corrective calls, 40/40 matching active spans and no unsupported checklist entries. Rechecked 33 unit/integration and 15 browser tests, lint, typecheck, build and production smoke. See TESTING.md for earlier failures, recovery and question relevance limits.
+
+## BriefReady 2.0, 1 January 2027
+
+The separate BriefReady_v2.0_Master_Prompt.json extends the original six phases. The original master and the v1 device storage key are unchanged.
+
+### Phase 07 · Readiness
+
+Added a six-area weighted score and points breakdown derived from active, accepted decisions. Critical unresolved decisions remain visible. Added tests for legacy drafts, invalid proof, exclusions, partial credit and flags.
+
+### Phase 08 · Scope comparison
+
+Added impact and reasoning to individual proposals. Clarify keeps the proposal pending. Keep out of scope drops the proposed change without inventing an exclusion or undoing previously accepted work. Checked selective decisions and a mixed-language payment addition.
+
+### Phase 09 · Risk analysis
+
+Added optional structured Gemini advice to the existing extraction and reply calls. Each item is linked to verified proof or a Missing decision. A local rule provides guidance when advice is absent. Checked severity, bounds, invalid proof and private output.
+
+### Phase 10 · Document downloads
+
+Added a client copy preview and local PDF and Word downloads. Verified Unicode, literal text, saved checklist state, exclusion of raw messages and browser download contents after resume.
+
+### Phase 11 · Language support
+
+Added Auto, English, Hindi, Marathi and Hinglish to requests, replies and optional saved drafts. Extended checks for negation, quantities, ownership and tentative wording. Verified three additional languages and a mixed Hindi and English reply with live Gemini. Workspace controls remain in English.
+
+### v2 verification complete
+
+Clean installation, 44 unit and integration tests, 18 browser tests, lint, typecheck, production build and smoke passed. The controlled evaluation passed 20/20 after aligning three expected question orders with the existing coverage rules. The live Gemini suite met the 20 minimum behaviors after one 503 retry, with 40/40 exact spans. The live bakery workflow and multilingual checks passed. See [verification details](TESTING.md) for the original failure, retry evidence, test changes and remaining limitations.

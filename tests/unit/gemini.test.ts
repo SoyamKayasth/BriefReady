@@ -157,3 +157,36 @@ it("offers manual review without a key or after safety blocking", async () => {
   expect(r.body.code).toBe("BLOCKED");
   expect(transport).toHaveBeenCalledTimes(1);
 });
+
+it("sends the chosen language and requests one correction for invalid risk advice", async () => {
+  const findings = synthetic(cases[0].initial, "r");
+  const risk = {
+    severity: "High",
+    consequence: "Review timing",
+    mitigation: "Set a date",
+  };
+  const result = (severity: string) =>
+    envelope(
+      JSON.stringify({
+        findings: findings.map((f) => ({ ...f, risk: { ...risk, severity } })),
+      }),
+    );
+  const transport = intercept()
+    .mockResolvedValueOnce(result("Bad"))
+    .mockResolvedValueOnce(result("High"));
+  const response = await http(app(live))
+    .post("/api/analyze")
+    .send({ ...body, language: "Marathi" })
+    .expect(200);
+  expect(transport).toHaveBeenCalledTimes(2);
+  expect(
+    JSON.parse(String(transport.mock.calls[0][1]?.body)).systemInstruction
+      .parts[0].text,
+  ).toContain("in Marathi");
+  expect(response.body.findings[0].risk).toEqual(risk);
+  await http(app(live))
+    .post("/api/analyze")
+    .send({ ...body, language: "untrusted" })
+    .expect(400);
+  expect(transport).toHaveBeenCalledTimes(2);
+});

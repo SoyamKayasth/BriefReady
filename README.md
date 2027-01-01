@@ -1,6 +1,6 @@
 # BriefReady
 
-Review an English client message before quoting. Verify the words behind each decision, keep questions open and copy the brief, builder checklist and up to five questions. No account or database.
+Review an English, Hindi, Marathi or Hinglish client message before quoting. Verify the words behind each decision, keep questions open and copy the brief, builder checklist and up to five questions. No account or database.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open http://127.0.0.1:5173 and check http://127.0.0.1:3000/api/health. The root script runs both workspaces. To start them independently use `npm.cmd run dev -w server` and `npm.cmd run dev -w client` in separate terminals. Stop with Ctrl+C. Keep the master JSON in the root because the server reads the prompt from it.
+Open http://127.0.0.1:5173 and check http://127.0.0.1:3000/api/health. The root script runs both workspaces. To start them independently use `npm.cmd run dev -w server` and `npm.cmd run dev -w client` in separate terminals. Stop with Ctrl+C. Keep both master JSON files in the root. The server reads instructions from both.
 
 * **Manual** is the default. Paste a redacted message, choose Review manually, select a phrase, click Add detail and check the meaning before saving. Use Missing for gaps. Choose Personal note to keep suggestions out of copies. Select Brief & checklist to check tasks or edit details. Add client reply supports manual comparison with an existing decision or a new one.
 * **Synthetic demo** uses only prepared examples in development. Stop dev, run `$env:AI_MODE='fixture'` then `npm.cmd run dev`. Load example, analyse and follow [the demo](docs/SUBMISSION.md). Use `Remove-Item Env:AI_MODE` to return to file configuration. It cannot analyse arbitrary messages.
@@ -49,3 +49,14 @@ Run `npm ci`, `npm run build` and `npm start` on a Node host with the full check
 [Architecture](docs/ARCHITECTURE.md) · [Progress](docs/PROGRESS.md) · [Testing](docs/TESTING.md) · [Study](docs/FEEDBACK.md) · [Disclosures](docs/DISCLOSURES.md) · [Report](docs/FINAL_REPORT.md)
 
 
+
+## BriefReady 2.0
+
+The [v2 master](BriefReady_v2.0_Master_Prompt.json) extends the [original specification](BriefReady_Codex_Master_Prompt.json). Both share the same backend configuration and draft format.
+
+1. Choose a review language or leave Auto selected. Gemini writes labels, questions, reasons and risk advice in the requested language. Quotes and confirmed values retain their original wording. The interface and local fallback guidance are in English.
+2. Open **Readiness & risks** to inspect points, blockers and suggestions. A high score does not guarantee feasibility or client approval. Verify the linked source before acting.
+3. Compare replies individually. **Clarify** leaves work pending. **Keep out of scope** omits the proposal and preserves prior decisions. An exclusion requires supporting client evidence.
+4. Select **Export**, check the preview and choose PDF or Word. Files are generated locally and include the reviewed brief, applicable checklist and current questions. Private notes and internal advice stay out. Clear does not delete files already downloaded.
+
+The normal test suite uses fixtures. With authorized credentials, `node --env-file=.env --import tsx tests/live-v2.mjs` runs additional synthetic multilingual checks and consumes Gemini quota.

@@ -18,7 +18,9 @@ const entries = [];
 const results = {
   model,
   started: new Date().toISOString(),
-  promptVersion: spec.version,
+  promptVersion: JSON.parse(
+    readFileSync("BriefReady_v2.0_Master_Prompt.json", "utf8"),
+  ).version,
   adapterSHA256: createHash("sha256")
     .update(readFileSync("server/src/gemini.ts"))
     .digest("hex"),
@@ -29,6 +31,7 @@ const real = createGeminiProvider(key, model);
 function snapshot(d) {
   const rows = active(d);
   return {
+    riskCount: rows.filter((f) => f.risk).length,
     decisions: rows.map(
       ({ key, status, intent, category, value, flags, spans }) => ({
         key,
