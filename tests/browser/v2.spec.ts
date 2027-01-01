@@ -8,7 +8,7 @@ test("local Unicode downloads after resume contain only the reviewed copy", asyn
 }) => {
   test.setTimeout(75000);
   p.on("dialog", (d) => d.accept());
-  await p.goto("/");
+  await p.goto("/workspace");
   const phrase = "तीन पेज बनाओ";
   await p.getByLabel("Review language").selectOption("Hindi");
   await p.locator("#request").fill(phrase + "। PRIVATE_SOURCE");
@@ -56,7 +56,7 @@ test("mobile risk drilldown and individual scope decisions", async ({
   page: p,
 }) => {
   await p.setViewportSize({ width: 360, height: 820 });
-  await p.goto("/");
+  await p.goto("/workspace");
   await p.getByText("Load example").click();
   await p.getByText("Analyse request").click();
   await p.locator(".readiness").click();
@@ -92,7 +92,7 @@ test("mobile risk drilldown and individual scope decisions", async ({
 test("long saved brief paginates and excludes notes and risk suggestions", async ({
   page: p,
 }) => {
-  await p.goto("/");
+  await p.goto("/workspace");
   await p.evaluate(() => {
     const values = Array.from(
       { length: 22 },

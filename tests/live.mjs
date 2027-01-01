@@ -54,7 +54,7 @@ try {
     );
     return json;
   }
-  await p.goto(url);
+  await p.goto(url + "/workspace");
   await p.locator("#request").fill(request);
   const { findings } = await submit("Analyse request", "/api/analyze", request);
   stage = "evidence and exclusion";

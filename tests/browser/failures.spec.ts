@@ -15,7 +15,7 @@ test("one request on duplicate click, retry after disconnection, quota-safe edit
     else await route.continue();
   });
   await page.on("dialog", (dialog) => dialog.accept());
-  await page.goto("/");
+  await page.goto("/workspace");
   await page.getByText("Load example").click();
   const button = page.getByRole("button", { name: "Analyse request" });
   await expect(button).toBeEnabled();
@@ -53,7 +53,7 @@ for (const available of [true, false]) {
           json: { message: "Gemini rate limit reached." },
         }),
       );
-      await page.goto("/");
+      await page.goto("/workspace");
       await page.locator("#request").fill("Build a booking form.");
       const button = page.getByRole("button", { name: "Analyse request" });
       if (available) {

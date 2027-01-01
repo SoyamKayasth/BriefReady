@@ -41,6 +41,9 @@ try {
   try {
     const page = await browser.newPage();
     await page.goto(url);
+    await page.getByRole("link", { name: "Open workspace" }).click();
+    assert.equal(page.url(), url + "/workspace");
+    await page.reload();
     await page.locator("#request").fill("Show <b>Welcome</b> on the homepage.");
     await page.getByText("Review manually").click();
     await page.locator(".source").waitFor();

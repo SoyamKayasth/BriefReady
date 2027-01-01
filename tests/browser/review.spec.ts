@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 test("manual evidence and copy", async ({ page: p, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await p.goto("/");
+  await p.goto("/workspace");
   await p.locator("#request").fill("Build a website. No login.");
   await p.getByRole("button", { name: "Review manually" }).click();
   await p.getByText("Add detail", { exact: true }).click();
@@ -30,7 +30,7 @@ import AxeBuilder from "@axe-core/playwright";
 for (const width of [360, 768, 1440, 720]) {
   test("review at " + width, async ({ page: p }) => {
     await p.setViewportSize({ width, height: 850 });
-    await p.goto("/");
+    await p.goto("/workspace");
     await expect(p.getByText("Analyse request")).toBeEnabled();
     if (width === 1440) await p.screenshot({ path: "test-results/intake.png" });
     await p.getByText("Load example").press("Enter");
@@ -64,7 +64,7 @@ for (const width of [360, 768, 1440, 720]) {
 }
 test("reply, save, resume, clear", async ({ page: p }) => {
   p.on("dialog", (d) => d.accept());
-  await p.goto("/");
+  await p.goto("/workspace");
   await p.locator("#request").fill("Build three pages.");
   await p.getByText("Analyse request").click();
   await p.getByText("Add client reply").click();
@@ -91,7 +91,7 @@ test("corruption and clipboard fallback", async ({ page: p }) => {
     localStorage.setItem("briefready.v1", "{");
     Object.defineProperty(navigator, "clipboard", { value: undefined });
   });
-  await p.goto("/");
+  await p.goto("/workspace");
   await expect(p.getByText(/draft is invalid/)).toBeVisible();
   await p.getByText("Load example").click();
   await p.getByText("Analyse request").click();
@@ -106,7 +106,7 @@ test("cancel discards late analysis", async ({ page: p }) => {
     await route.fulfill({ json: { revision: 0, findings: [] } });
   });
   p.on("dialog", (d) => d.accept());
-  await p.goto("/");
+  await p.goto("/workspace");
   await p.getByText("Load example").click();
   await p.getByText("Analyse request").click();
   await p.getByText("Clear", { exact: true }).click();
@@ -122,7 +122,7 @@ test("blocked storage leaves manual path usable", async ({ page: p }) => {
       },
     }),
   );
-  await p.goto("/");
+  await p.goto("/workspace");
   await expect(p.getByText(/storage is blocked/)).toBeVisible();
   await p.locator("#request").fill("Build a site.");
   await p.getByRole("button", { name: "Review manually" }).click();
@@ -132,7 +132,7 @@ test("blocked storage leaves manual path usable", async ({ page: p }) => {
 test("judge flow leaves timing open and keeps three pages", async ({
   page: p,
 }) => {
-  await p.goto("/");
+  await p.goto("/workspace");
   await p.getByText("Load example").click();
   await p.getByText("Analyse request").click();
   for (const message of [
@@ -160,7 +160,7 @@ test("judge flow leaves timing open and keeps three pages", async ({
 test("fabricated proof falls back to manual without losing the request", async ({
   page: p,
 }) => {
-  await p.goto("/");
+  await p.goto("/workspace");
   await p.locator("#request").fill("Build a portfolio.");
   await p.getByText("Analyse request").click();
   await expect(p.getByRole("status")).toContainText("Could not verify");
@@ -173,7 +173,7 @@ test("editing accepted reply evidence survives save and resume", async ({
   page: p,
 }) => {
   p.on("dialog", (d) => d.accept());
-  await p.goto("/");
+  await p.goto("/workspace");
   await p.locator("#request").fill("Build a website.");
   await p.getByRole("button", { name: "Review manually" }).click();
   await p.getByText("Add client reply").click();

@@ -8,6 +8,8 @@
   },
   "dependencies": {
     "@expo-google-fonts/noto-sans-devanagari": "^0.4.2",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
+    "@fontsource/caveat": "^6.0.2",
     "docx": "^9.24.0",
     "lucide-react": "^0.545.0",
     "pdfmake": "^0.2.23",

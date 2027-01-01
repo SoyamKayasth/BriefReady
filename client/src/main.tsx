@@ -2,11 +2,9 @@ import { useState, useReducer, useRef, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
   FileCheck2,
+  ScanText,
   ShieldCheck,
   ArrowRight,
-  ClipboardList,
-  ScanText,
-  MessageSquareText,
   FileText,
   Plus,
   CheckCircle2,
@@ -35,13 +33,18 @@ import {
 } from "shared";
 import { Modal, Editor } from "./Editor";
 import "./style.css";
+import { LandingPage } from "./Landing";
 import { load, store, discard } from "./storage";
 import { ReviewInsights, ExportMenu } from "./Insights";
 import { Replies } from "./Replies";
 const example = "Build a modern website quickly.";
-function App() {
+function Workspace() {
   const [locale, setLocale] = useState<Language>("Auto");
-  const [text, setText] = useState(""),
+  const [text, setText] = useState(() =>
+      new URLSearchParams(window.location.search).get("example") === "1"
+        ? example
+        : "",
+    ),
     [draft, setDraft] = useReducer(
       (_: Base | null, next: Base | null) => next,
       null,
@@ -178,6 +181,27 @@ function App() {
     setDraft({ ...fresh(text), language: locale });
     setMessage("");
   }
+  function leaveWorkspace(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.shiftKey &&
+      (draft ? saved !== draft : !!text) &&
+      !confirm("Return home and leave unsaved changes behind?")
+    )
+      event.preventDefault();
+  }
+  function loadExample() {
+    if (!text || text === example || confirm("Replace the current request?")) {
+      setText(example);
+      setMessage("");
+      document.getElementById("request")?.focus();
+    }
+  }
+  const reviewing = !!draft;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [reviewing]);
   function clear() {
     if (!confirm("Clear this request, edits and saved device copy?")) return;
     cancel();
@@ -279,25 +303,32 @@ function App() {
     <>
       <header>
         <div className="bar wrap">
-          <strong className="brand">
+          <a
+            className="brand"
+            href="/"
+            aria-label="BriefReady home"
+            onClick={leaveWorkspace}
+          >
             <i>
               <FileCheck2 />
             </i>
             BriefReady
-          </strong>
-          <div className="actions">
-            <small>
-              <LockKeyhole />
-              {mode.mode === "fixture" ? "Synthetic demo · " : ""}
-              {saved && saved === draft
-                ? "Saved"
-                : draft
-                  ? "Unsaved"
-                  : "Tab only"}
-            </small>
-            {draft && <button onClick={saveLocal}>Save on this device</button>}
-            {(draft || text || busy) && <button onClick={clear}>Clear</button>}
-          </div>
+          </a>
+          {draft ? (
+            <div className="actions">
+              <small>
+                <LockKeyhole />
+                {mode.mode === "fixture" ? "Synthetic demo · " : ""}
+                {saved === draft ? "Saved" : "Unsaved"}
+              </small>
+              <button onClick={saveLocal}>Save on this device</button>
+              <button onClick={clear}>Clear</button>
+            </div>
+          ) : (
+            <a className="homeLink" href="/" onClick={leaveWorkspace}>
+              Back to home
+            </a>
+          )}
         </div>
       </header>
       <div role="status">{message}</div>
@@ -349,117 +380,91 @@ function App() {
         </section>
       )}
       {!draft ? (
-        <main className="intake">
-          <section className="hero">
-            <div>
+        <main>
+          <section className="intake" id="workspace">
+            <div className="bar" style={{ marginBottom: 16 }}>
               <h1>Review a client request</h1>
-              <p>
-                Turn a client message into a clear brief, a work checklist and
-                questions to ask before you quote.
-              </p>
-            </div>
-            <img src="/review.svg" alt="" />
-          </section>
-          <section className="card">
-            <div className="bar">
-              <label htmlFor="request">Client request</label>
-              <button
-                className="link"
-                disabled={busy}
-                onClick={() => {
-                  if (!text || confirm("Replace the current request?")) {
-                    setText(example);
-                    setMessage("");
-                  }
-                }}
-              >
-                <FileText />
-                Load example
-              </button>
-            </div>
-            <div className="box">
-              <textarea
-                id="request"
-                readOnly={busy}
-                placeholder="Paste a message in English, Hindi, Marathi or Hinglish…"
-                value={text}
-                onChange={(e) => {
-                  setText(e.target.value);
-                  setMessage("");
-                }}
-              />
-              <div className="bar">
-                <label className="language">
-                  Review language
-                  <select
-                    value={locale}
-                    disabled={busy}
-                    onChange={(e) => setLocale(language.parse(e.target.value))}
-                  >
-                    {language.options.map((l) => (
-                      <option key={l}>{l}</option>
-                    ))}
-                  </select>
-                </label>
-                <small className={text.length > 10000 ? "bad" : ""}>
-                  {text.length.toLocaleString("en-US")} / 10,000
-                </small>
-              </div>
-            </div>
-            {text.length > 10000 && (
-              <p className="bad">Shorten the request to 10,000 characters.</p>
-            )}
-            <p className="privacy">
-              <ShieldCheck />
-              Remove names, passwords and sensitive details before pasting.
-            </p>
-            <div className="foot">
-              <small>
-                {mode.mode === "fixture"
-                  ? "Synthetic demo · Known examples only."
-                  : mode.available
-                    ? "Analyse sends the request to Google Gemini. Use manual review for confidential content."
-                    : mode.mode === "live"
-                      ? "Set the Gemini API key on the server or review manually."
-                      : "Manual mode · AI is off. Your request stays in this tab."}
-              </small>
               <div className="actions">
-                <button onClick={start}>Review manually</button>
-                {busy ? (
-                  <button onClick={cancel}>Analysing… Cancel</button>
-                ) : (
-                  <button
-                    className="primary"
-                    disabled={!mode.available}
-                    onClick={analyse}
-                  >
-                    {failed ? "Retry analysis" : "Analyse request"}{" "}
-                    <ArrowRight />
-                  </button>
-                )}
+                <small>
+                  <LockKeyhole />
+                  Tab only
+                </small>
+                {(text || busy) && <button onClick={clear}>Clear</button>}
               </div>
             </div>
-          </section>
-          <section className="steps">
-            {[
-              [ScanText, "Check evidence", "Trace details to exact words."],
-              [ClipboardList, "Build your brief", "Confirm what’s in scope."],
-              [
-                MessageSquareText,
-                "Ask better questions",
-                "Prioritise gaps before quoting.",
-              ],
-            ].map(([Icon, t, b]) => (
-              <div key={String(t)}>
-                <i>
-                  <Icon />
-                </i>
-                <div>
-                  <strong>{String(t)}</strong>
-                  <small>{String(b)}</small>
+            <section className="card">
+              <div className="bar">
+                <label htmlFor="request">Client request</label>
+                <button className="link" disabled={busy} onClick={loadExample}>
+                  <FileText />
+                  Load example
+                </button>
+              </div>
+              <div className="box">
+                <textarea
+                  id="request"
+                  readOnly={busy}
+                  placeholder="Paste a message in English, Hindi, Marathi or Hinglish…"
+                  value={text}
+                  onChange={(e) => {
+                    setText(e.target.value);
+                    setMessage("");
+                  }}
+                />
+                <div className="bar">
+                  <label className="language">
+                    Review language
+                    <select
+                      value={locale}
+                      disabled={busy}
+                      onChange={(e) =>
+                        setLocale(language.parse(e.target.value))
+                      }
+                    >
+                      {language.options.map((l) => (
+                        <option key={l}>{l}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <small className={text.length > 10000 ? "bad" : ""}>
+                    {text.length.toLocaleString("en-US")} / 10,000
+                  </small>
                 </div>
               </div>
-            ))}
+              {text.length > 10000 && (
+                <p className="bad">Shorten the request to 10,000 characters.</p>
+              )}
+              <p className="privacy">
+                <ShieldCheck />
+                Remove names, passwords and sensitive details before pasting.
+              </p>
+              <div className="foot">
+                <small>
+                  {mode.mode === "fixture"
+                    ? "Synthetic demo · Known examples only."
+                    : mode.available
+                      ? "Analyse sends the request to Google Gemini. Use manual review for confidential content."
+                      : mode.mode === "live"
+                        ? "Set the Gemini API key on the server or review manually."
+                        : "Manual mode · AI is off. Your request stays in this tab."}
+                </small>
+                <div className="actions">
+                  <button onClick={start}>Review manually</button>
+                  {busy ? (
+                    <button onClick={cancel}>Analysing… Cancel</button>
+                  ) : (
+                    <button
+                      className="primary"
+                      disabled={!mode.available}
+                      onClick={analyse}
+                    >
+                      {failed ? "Retry analysis" : "Analyse request"}{" "}
+                      <ArrowRight />
+                    </button>
+                  )}
+                </div>
+              </div>
+            </section>
           </section>
         </main>
       ) : (
@@ -787,4 +792,8 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+const workspace = /^\/workspace\/?$/.test(window.location.pathname);
+if (workspace) document.title = "Workspace · BriefReady";
+createRoot(document.getElementById("root")!).render(
+  workspace ? <Workspace /> : <LandingPage />,
+);

@@ -73,3 +73,13 @@ Added Auto, English, Hindi, Marathi and Hinglish to requests, replies and option
 ### v2 verification complete
 
 Clean installation, 44 unit and integration tests, 18 browser tests, lint, typecheck, production build and smoke passed. The controlled evaluation passed 20/20 after aligning three expected question orders with the existing coverage rules. The live Gemini suite met the 20 minimum behaviors after one 503 retry, with 40/40 exact spans. The live bakery workflow and multilingual checks passed. See [verification details](TESTING.md) for the original failure, retry evidence, test changes and remaining limitations.
+
+## Landing page
+
+Added the responsive homepage, illustrated sample brief, workflow guide, feature overview and privacy FAQ. The initial homepage included the form below the introduction. Plus Jakarta Sans and Caveat are bundled locally with their licenses.
+
+Verified the homepage in Chrome at 360 and 1440 pixels, including desktop accessibility checks. The browser harness now waits for fixture backend readiness after an initial startup race. All 20 browser tests and 44 unit and integration tests passed, along with lint, typecheck, build and production smoke.
+
+## Separate workspace page
+
+The homepage at / contains the introduction, workflow guide, features and FAQ. Start a brief and Open workspace navigate to /workspace. Try an example uses /workspace?example=1 and fills the request without submitting it. Saved draft recovery and analysis stay on the workspace page. The production server serves direct workspace visits and refreshes. Chrome navigation tests cover both links, browser Back, refresh and example loading at 360 and 1440 pixels.
