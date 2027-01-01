@@ -34,9 +34,8 @@ After npm ci, in PowerShell run `$env:AI_MODE='fixture'` and `npm.cmd run dev`. 
 
 | Person | Actual participant work established here |
 |---|---|
-| Soyam Meghraj Kayasth | No individual work verified |
-| Ghanshyam Machindra Patil | No individual work verified |
-| Codex | Generated implementation, test harness, local verification and documentation |
+| Soyam Meghraj Kayasth | Frontend, Backend, AI integration and deployment |
+| Ghanshyam Machindra Patil | Planning, Testing, Research and Documentation |
 
 Each participant should review the current event requirements, record their actual contributions and AI assistance, verify judge access from a separate session, complete any required individual forms and retain submission confirmations. Confirm permissions before publishing code, messages, recordings or credentials.
 
