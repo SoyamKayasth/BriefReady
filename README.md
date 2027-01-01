@@ -16,7 +16,7 @@
   <a href="docs/SUBMISSION.md">Demo guide</a> ·
   <a href="docs/TESTING.md">Test report</a>
 </p>
-
+[![Live Demo](https://img.shields.io/badge/Live_Demo-BriefReady-4F46E5?style=for-the-badge)](https://briefready-3f4x.onrender.com)
 **BriefReady** helps freelancers and project teams check what a client actually requested before they quote. Review each decision beside the client's words, ask up to five priority questions and share a brief with a checklist of confirmed work. Start manually without an account or connect Gemini for a first pass.
 
 ![BriefReady review showing the original request, highlighted evidence, status counts and findings](docs/screenshots/evidence.png)
