@@ -211,9 +211,8 @@ button,
   min-height: 42px;
   gap: 7px;
   line-height: 1.35;
+  /* Switch foreground and background together when the theme changes. */
   transition:
-    background 0.15s,
-    color 0.15s,
     border-color 0.15s,
     transform 0.15s;
 }
@@ -455,13 +454,12 @@ main {
   color: var(--accent);
   font-weight: 720;
 }
+/* Keep text at full contrast throughout the entrance. */
 @keyframes enter {
   from {
-    opacity: 0.82;
     transform: translateY(5px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }

@@ -59,6 +59,10 @@ test("mobile risk drilldown and individual scope decisions", async ({
   await p.goto("/workspace");
   await p.getByText("Load example").click();
   await p.getByText("Analyse request").click();
+  // Hold the first frame so fast and slow runners audit the same contrast.
+  const pause = await p.addStyleTag({
+    content: ".enter { animation-play-state: paused !important; }",
+  });
   await p.locator(".readiness").click();
   await expect(p.locator(".scoreRow")).toHaveCount(6);
   expect(
@@ -67,6 +71,9 @@ test("mobile risk drilldown and individual scope decisions", async ({
   expect(
     (await new AxeBuilder({ page: p }).analyze()).violations.map((v) => v.id),
   ).toEqual([]);
+  await pause.evaluate((style) => {
+    style.parentNode?.removeChild(style);
+  });
   await p.getByText("View evidence 1").first().click();
   await expect(p.locator("dialog mark")).toBeVisible();
   await p.keyboard.press("Escape");
