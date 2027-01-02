@@ -232,8 +232,6 @@ A matching phrase proves the words occurred. It cannot establish that the model 
 ├── docs/                       Design notes, reports and screenshots
 ├── .github/workflows/checks.yml
 ├── .env.example
-├── BriefReady_Codex_Master_Prompt.json
-├── BriefReady_v2.0_Master_Prompt.json
 ├── package.json
 └── package-lock.json
 ```
@@ -567,6 +565,5 @@ No project license has been specified. Third-party dependencies and fonts retain
 ## Contact and project links
 
 - [GitHub repository](https://github.com/SoyamKayasth/BreifReady) · [Report an issue](https://github.com/SoyamKayasth/BreifReady/issues)
-- [Original master specification](BriefReady_Codex_Master_Prompt.json) · [BriefReady 2.0 specification](BriefReady_v2.0_Master_Prompt.json)
-- [Architecture](docs/ARCHITECTURE.md) · [Progress](docs/PROGRESS.md) · [Testing](docs/TESTING.md) · [Demo guide](docs/SUBMISSION.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Progress](docs/PROGRESS.md) · [Testing](docs/TESTING.md) 
 - [Feedback study](docs/FEEDBACK.md) · [Disclosures](docs/DISCLOSURES.md) · [Final report](docs/FINAL_REPORT.md)
