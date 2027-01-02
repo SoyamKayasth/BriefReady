@@ -183,7 +183,7 @@ The client owns the draft. Express validates each request independently and retu
 | `fixture` | Express matches exact synthetic request or reply text and verifies prepared candidates. | Local development or tests, no key. | Known cases only. Disabled in production. |
 | `live` | Express sends the source and review context to Gemini. | Server key, accessible model, internet and quota. | Latency, availability, costs and interpretation vary. |
 
-**Input and prompt.** The original string is retained for offsets. The provider combines instructions from both master JSON files with the source, language choice and relevant decision context. Auto, English, Hindi, Marathi and Hinglish are supported review choices. The interface and local guidance are in English. Sample buttons populate text without changing the prompt.
+**Input and prompt.** The original string is retained for offsets. The provider combines the [base policy](server/src/prompts/analysis-policy.json) and [advanced instructions](server/src/prompts/advanced-analysis-policy.json) with the source, language choice and relevant decision context. Auto, English, Hindi, Marathi and Hinglish are supported review choices. The interface and local guidance are in English. Sample buttons populate text without changing the prompt.
 
 **Generation and validation.** The [Gemini adapter](server/src/gemini.ts) requests JSON with a schema derived from Zod. It checks the finish reason and parses text parts. The [provider service](server/src/provider.ts) enforces the full schema, including a maximum of 80 candidates. [Coverage rules](server/src/coverage.ts) check for gaps and ambiguous modifiers. Selected schema, grounding or language failures can trigger one correction within the original timeout. Provider errors surface as recovery options. Manual review is the fallback. There is no local language model.
 
@@ -222,6 +222,7 @@ A matching phrase proves the words occurred. It cannot establish that the model 
 ├── server/src/
 │   ├── start.ts                Listener and production assets
 │   ├── app.ts                  Middleware, routes and safe errors
+│   ├── prompts/                Gemini analysis policies
 │   ├── gemini.ts               Prompt and SDK adapter
 │   ├── provider.ts             Extraction, verification and fixtures
 │   └── coverage.ts             Request coverage rules
@@ -229,6 +230,7 @@ A matching phrase proves the words occurred. It cannot establish that the model 
 │   ├── index.ts                Schemas, evidence, comparison and outputs
 │   └── review.ts               Readiness and scope impact
 ├── tests/                      Unit, browser, evaluation and live checks
+│   └── fixtures/               Shared golden requests, replies and expectations
 ├── docs/                       Design notes, reports and screenshots
 ├── .github/workflows/checks.yml
 ├── .env.example
@@ -251,7 +253,7 @@ npm ci
 npm run dev
 ```
 
-Run commands at the repository root. In Windows PowerShell, use `npm.cmd` in place of `npm` if script execution is blocked. Keep the lockfile, `.npmrc` and both master JSON files. The server imports the specifications at runtime.
+Run commands at the repository root. In Windows PowerShell, use `npm.cmd` in place of `npm` if script execution is blocked. Keep the lockfile and `.npmrc` together. The server loads its policies from `server/src/prompts/`.
 
 Open [the landing page](http://127.0.0.1:5173/) or [the workspace](http://127.0.0.1:5173/workspace). Check [API health](http://127.0.0.1:3000/api/health). Vite proxies `/api` to Express. To run separately, use `npm run dev -w server` and `npm run dev -w client` in two terminals **instead of** the combined command. Stop with Ctrl+C.
 
@@ -441,7 +443,7 @@ A clean install of the tracked application on Windows with Node 22.22.2, npm 10.
 | `npm run test:e2e` | 26 passed | Navigation, review, comparison, storage, failure recovery, accessibility checks and exports |
 | `npm run smoke` | Passed | Production fixture guard, health, safe errors and logs, escaping and client bundle checks |
 
-The normal suite uses synthetic data. Fixture results measure consistency against prepared cases. The [separate live test report](docs/TESTING.md) records an earlier Gemini run using `gemini-3.5-flash-lite` with seven findings and two reply proposals. No live quota was used for the documentation checks.
+The normal suite uses synthetic data. Both evaluators read the same [20 golden cases](tests/fixtures/golden-cases.json). Fixture results measure consistency against prepared cases. The [separate live test report](docs/TESTING.md) records an earlier Gemini run using `gemini-3.5-flash-lite` with seven findings and two reply proposals. No live quota was used for the documentation checks.
 
 ### Reproduce the checks
 
@@ -475,7 +477,7 @@ Use synthetic messages only. Inspect any generated report for sensitive material
 
 ## Deployment guide
 
-**Locally tested production path.** Use a Node host with the full checkout, including both master JSON files, the shared workspace, tsx and development dependencies. Stop the development backend before reusing its port.
+**Locally tested production path.** Use a Node host with the full checkout, including the server policies, the shared workspace, tsx and development dependencies. Stop the development backend before reusing its port.
 
 ```bash
 npm ci

@@ -1,8 +1,8 @@
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { z } from "zod";
 import { output } from "shared";
-import v2 from "../../BriefReady_v2.0_Master_Prompt.json" with { type: "json" };
-import spec from "../../BriefReady_Codex_Master_Prompt.json" with { type: "json" };
+import policy from "./prompts/analysis-policy.json" with { type: "json" };
+import advanced from "./prompts/advanced-analysis-policy.json" with { type: "json" };
 import { Failure, type Provider } from "./provider.ts";
 
 // Keep client-side and server-side contracts aligned. Gemini accepts a subset
@@ -22,8 +22,8 @@ const responseJsonSchema = z.toJSONSchema(output, {
 delete responseJsonSchema.$schema;
 
 const instructions = [
-  ...spec.analysis_policy.system_prompt,
-  ...v2.geminiInstructions,
+  ...policy.systemPrompt,
+  ...advanced.geminiInstructions,
   "For an unambiguous refusal of a feature (including Marathi नको, Hindi नहीं चाहिए or Hinglish nahi chahiye), return Confirmed with intent excluded. Use the complete verbatim negative phrase for both value and evidence.quote, without adding a translated label or explanation. Preserve uncertainty and conditions as Unclear.",
   "Return no more than 80 findings. Use null for occurrence unless the same quote repeats, then use its zero-based occurrence index.",
   "Use stable lowercase keys like site.pages, content.owner and deadline.launch. Keep one key for conflicting versions of the same decision. Reuse current keys for replacements.",

@@ -1,4 +1,4 @@
-import spec from "../BriefReady_Codex_Master_Prompt.json";
+import goldenCases from "./fixtures/golden-cases.json";
 import type { Candidate } from "shared";
 // key, category, value, exact proof (or null for gap), follow-up, intent
 type Label = [
@@ -324,15 +324,17 @@ const labels: [Label[], Label[]?, string[]?, string[]?][] = [
     ["forms", "approve"],
   ],
 ];
+if (goldenCases.length !== 20 || labels.length !== goldenCases.length)
+  throw new Error("Expected 20 golden cases with matching review labels.");
 export const cases = labels.map(
   ([initial, updates = [], priority = [], forbidden = []], i) => ({
     initial,
     updates,
     priority,
     forbidden,
-    text: spec.golden_cases[i][0]!,
-    reply: spec.golden_cases[i][1],
-    expected: spec.golden_cases[i][2],
+    text: goldenCases[i][0]!,
+    reply: goldenCases[i][1],
+    expected: goldenCases[i][2],
   }),
 );
 const reasons = {

@@ -1,4 +1,6 @@
-// Explicitly opt-in. Only the master JSON's synthetic texts go to Gemini.
+// Opt-in. Only synthetic case messages go to Gemini.
+import goldenCases from "./fixtures/golden-cases.json" with { type: "json" };
+import advanced from "../server/src/prompts/advanced-analysis-policy.json" with { type: "json" };
 import { readFileSync, writeFileSync } from "node:fs";
 import { setTimeout as wait } from "node:timers/promises";
 import { createHash } from "node:crypto";
@@ -10,17 +12,12 @@ const { GEMINI_API_KEY: key, GEMINI_MODEL: model, AI_MODE } = process.env;
 const [run, ...ids] = process.argv.slice(2);
 if (!key || !model || AI_MODE !== "live" || !/^[-a-z0-9]+$/.test(run || ""))
   throw Error("Set live credentials and supply a new run name");
-const spec = JSON.parse(
-  readFileSync("BriefReady_Codex_Master_Prompt.json", "utf8"),
-);
 const path = "docs/gemini-" + run + ".json";
 const entries = [];
 const results = {
   model,
   started: new Date().toISOString(),
-  promptVersion: JSON.parse(
-    readFileSync("BriefReady_v2.0_Master_Prompt.json", "utf8"),
-  ).version,
+  promptVersion: advanced.version,
   adapterSHA256: createHash("sha256")
     .update(readFileSync("server/src/gemini.ts"))
     .digest("hex"),
@@ -52,7 +49,7 @@ function snapshot(d) {
   };
 }
 let next = 0;
-for (const [index, [text, reply, expected]] of spec.golden_cases.entries()) {
+for (const [index, [text, reply, expected]] of goldenCases.entries()) {
   const id = index + 1;
   if (ids.length && !ids.includes(String(id))) continue;
   const entry = { id, expected, calls: [] };

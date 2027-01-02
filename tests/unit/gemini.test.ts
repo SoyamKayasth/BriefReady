@@ -2,6 +2,8 @@ import { afterEach, expect, it, vi } from "vitest";
 import http from "supertest";
 import { questions, fresh, apply, tasks, active } from "shared";
 import { app } from "../../server/src/app.ts";
+import policy from "../../server/src/prompts/analysis-policy.json";
+import advanced from "../../server/src/prompts/advanced-analysis-policy.json";
 import { cases, synthetic } from "../cases.ts";
 
 const live = { AI_MODE: "live", GEMINI_API_KEY: "synthetic-key" };
@@ -28,6 +30,8 @@ it("uses the official Gemini SDK with structured output and verified ranked ques
   const [url, options] = transport.mock.calls[0];
   expect(String(url)).toContain("gemini-3.8-flash:generateContent");
   const payload = JSON.parse(String(options?.body));
+  const prefix = [...policy.systemPrompt, ...advanced.geminiInstructions].join("\n");
+  expect(payload.systemInstruction.parts[0].text.startsWith(prefix + "\n")).toBe(true);
   expect(payload.generationConfig.responseMimeType).toBe("application/json");
   const schema = payload.generationConfig.responseJsonSchema;
   expect(schema.properties.findings.type).toBe("array");
